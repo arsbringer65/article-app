@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\ArticleController\Frontend;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +21,24 @@ Route::get('/', function () {
     return "Hello World";
 });
 
-Route::group(["prefix" => 'article'], function () {
-    Route::get('lists', ['uses' => 'ArticleController@articleView'])->name("articles");
+// Authentication
+Route::group(["prefix" => 'auth'], function () {
+    Route::post('register', ['uses' => 'AuthController@register'])->name('auth.register');
+    Route::get('signup', ['uses' => 'AuthController@register'])->name('view.register');
+    Route::post('login', ['uses' => 'AuthController@register'])->name('auth.login');
+    Route::get('signin', ['uses' => 'AuthController@register'])->name('view.login');
+    Route::post('logout', ['uses' => 'AuthController@logout'])->name('auth.logoout');
+});
+
+Route::group(["prefix" => 'article', "namespace" => "Frontend"], function () {
+    Route::get('lists', ['uses' => 'ArticleController@index'])->name("articles");
+    Route::get('details/{id}', ['uses' => 'ArticleController@show'])->name("article.detail");
+    // create article
+    Route::get('create', ['uses' => 'ArticleController@create'])->name("article.create");
+    Route::post('store', ['uses' => 'ArticleController@store'])->name("article.store");
+    // update article
+    Route::get('edit/{id}', ['uses' => 'ArticleController@edit'])->name("article.edit");
+    Route::put('update/{id}', ['uses' => 'ArticleController@update'])->name("article.update");
+    // // delete article
+    Route::delete('destroy/{id}', ['uses' => 'ArticleController@destroy'])->name("article.delete");
 });

@@ -1,0 +1,35 @@
+:root {
+    --main-color: #e6dbdb;
+    --secondary-color: #373434;
+    /* --outline-color: #a5a5a5; */
+}
+body {
+    background-color: var(--main-color) !important;
+    font-family: "Roboto", sans;
+    color: var(--secondary-color);
+}
+
+.ct-btn-primary {
+    background-color: var(--secondary-color) !important;
+    border: none;
+}
+
+.ct-btn-primary:hover {
+    background-color: var(--main-color) !important;
+    color: var(--secondary-color);
+    border: var(--secondary-color) solid 2px;
+}
+
+.ct-bg-color-dark {
+    background-color: var(--secondary-color);
+}
+.ct-bg-color-light {
+    background-color: var(--main-color);
+}
+
+.ct-txt-color-dark {
+    color: var(--secondary-color);
+}
+.ct-txt-color-light {
+    color: var(--main-color);
+}

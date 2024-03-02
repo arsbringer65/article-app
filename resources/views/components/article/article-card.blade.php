@@ -1,0 +1,13 @@
+<div class="col-sm mt-3">
+    <div class="card"">
+        <img src="{{ $article->image }}" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h5 class="card-title">{{ $article->name }}</h5>
+            <p class="card-text">{{ $article->description }}</p>
+        </div>
+        <div class="card-body">
+            <a href="{{ route('article.detail', ['id' => $article]) }}"
+                class="btn btn-primary ct-btn-primary">Details</a>
+        </div>
+    </div>
+</div>
