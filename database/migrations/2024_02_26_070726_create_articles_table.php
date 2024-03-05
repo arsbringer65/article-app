@@ -15,9 +15,11 @@ return new class extends Migration
     {
         Schema::create('articles', function (Blueprint $table) {
             $table->id();
-            $table->string("name");
-            $table->text("description");
-            $table->string("image")->nullable();
+            $table->index('user_id');
+            $table->foreignId('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->string('name');
+            $table->text('description');
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }

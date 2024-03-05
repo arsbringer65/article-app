@@ -6,8 +6,8 @@
             <p class="card-text">{{ $article->description }}</p>
         </div>
         <div class="card-body">
-            <a href="{{ route('article.detail', ['id' => $article]) }}"
-                class="btn btn-primary ct-btn-primary">Details</a>
+            <a href="{{ route('article.show', ['id' => $article]) }}"
+                class="btn btn-primary ct-btn-primary rounded-pill">Details</a>
         </div>
     </div>
 </div>

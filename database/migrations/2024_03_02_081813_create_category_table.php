@@ -15,6 +15,11 @@ return new class extends Migration
     {
         Schema::create('category', function (Blueprint $table) {
             $table->id();
+            $table->index('user_id');
+            $table->index('article_id');
+            $table->foreignId('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreignId('article_id')->references('id')->on('articles')->onDelete('cascade');
+            $table->string('category_name');
             $table->timestamps();
         });
     }

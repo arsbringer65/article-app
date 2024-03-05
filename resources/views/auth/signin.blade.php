@@ -1,19 +1,31 @@
-@extends('layout.app')
+{{-- @dd(auth()->user()) --}}
+@extends('_layout.app')
 
 @section('title', 'Signin')
 
-@section
-<div>
-    <h1 class="text-center">Login</h1>
-    <form action="/login" method="POST">
-        @csrf
-        <label for="email">Email: </label>
-        <input type="email" id="email" name="email"><br><br>
-        <span style="color:red;">{{ $errors->first('email') }}</span><br><br>
-        <label for="password">Password: </label>
-        <input type="password" id=  "password" name="password"><br><br>
-        <button type="submit">Log in</button>
-    </form>
-    <a href="/register">Don't have an account? Sign up!</a>
-</div>
+@section('content')
+    <div>
+        <h1 class="text-center">Login</h1>
+        <div class="card p-3 w-50 m-auto">
+            <form action="{{ route('auth.login') }}" method="POST">
+                @csrf
+
+                <h1 class="h3 mb-3 fw-normal">Please sign in</h1>
+                <x-messages />
+                <div class="form-floating p-2">
+                    <input type="email" class="form-control" id="floatingInput" name="email" placeholder="name@example.com">
+                    <label for="floatingInput">Email address</label>
+                </div>
+                <div class="form-floating p-2 pb-4">
+                    <input type="password" class="form-control" id="floatingPassword" name="password"
+                        placeholder="Password">
+                    <label for="floatingPassword">Password</label>
+                </div>
+                <button class="w-100 btn btn-lg btn-primary" type="submit">Sign in</button>
+            </form>
+            <a href="{{ route('auth.view.register') }}">Don't have an account? Sign up!</a>
+        </div>
+    </div>
+
+    {{-- @include('_component.messages') --}}
 @endsection

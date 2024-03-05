@@ -11,8 +11,8 @@ class ArticleCard extends Component
      *
      * @return void
      */
+    public $article;
 
-    public  $article;
     public function __construct($article)
     {
         $this->article = $article;

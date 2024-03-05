@@ -1,6 +1,6 @@
 @extends('_layout.app')
 
-@section('title', 'Create Form')
+@section('title', 'Create Article')
 
 @section('content')
     <div class="row m-3">

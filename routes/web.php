@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\ArticleController\Frontend;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,27 +17,54 @@ use Illuminate\Support\Facades\Route;
 //     return view('welcome');
 // });
 Route::get('/', function () {
-    return "Hello World";
+    // return "Hello World";
+    return redirect()->route('articles');
 });
 
 // Authentication
-Route::group(["prefix" => 'auth'], function () {
+Route::group(['prefix' => 'auth', 'namespace' => 'Frontend'], function () {
+    Route::get('/', function () {
+        // return "Hello World";
+        return redirect()->route('auth.view.login');
+    });
     Route::post('register', ['uses' => 'AuthController@register'])->name('auth.register');
-    Route::get('signup', ['uses' => 'AuthController@register'])->name('view.register');
-    Route::post('login', ['uses' => 'AuthController@register'])->name('auth.login');
-    Route::get('signin', ['uses' => 'AuthController@register'])->name('view.login');
-    Route::post('logout', ['uses' => 'AuthController@logout'])->name('auth.logoout');
+    Route::get('signup', ['uses' => 'AuthController@signup'])->name('auth.view.register');
+    Route::post('login', ['uses' => 'AuthController@login'])->name('auth.login');
+    Route::get('signin', ['uses' => 'AuthController@signin'])->name('auth.view.login');
+    Route::post('logout', ['uses' => 'AuthController@signout'])->name('auth.logout');
 });
 
-Route::group(["prefix" => 'article', "namespace" => "Frontend"], function () {
-    Route::get('lists', ['uses' => 'ArticleController@index'])->name("articles");
-    Route::get('details/{id}', ['uses' => 'ArticleController@show'])->name("article.detail");
+Route::group(['prefix' => 'article', 'namespace' => 'Frontend', 'middleware' => 'auth'], function () {
+    Route::get('/', function () {
+        // return "Hello World";
+        return redirect()->route('articles');
+    });
+    Route::get('lists', ['uses' => 'ArticleController@index'])->name('articles');
+    Route::get('show/{id}', ['uses' => 'ArticleController@show'])->name('article.show');
     // create article
-    Route::get('create', ['uses' => 'ArticleController@create'])->name("article.create");
-    Route::post('store', ['uses' => 'ArticleController@store'])->name("article.store");
+    Route::get('create', ['uses' => 'ArticleController@create'])->name('article.create');
+    Route::post('store', ['uses' => 'ArticleController@store'])->name('article.store');
     // update article
-    Route::get('edit/{id}', ['uses' => 'ArticleController@edit'])->name("article.edit");
-    Route::put('update/{id}', ['uses' => 'ArticleController@update'])->name("article.update");
+    Route::get('edit/{id}', ['uses' => 'ArticleController@edit'])->name('article.edit');
+    Route::put('update/{id}', ['uses' => 'ArticleController@update'])->name('article.update');
     // // delete article
-    Route::delete('destroy/{id}', ['uses' => 'ArticleController@destroy'])->name("article.delete");
+    Route::delete('destroy/{id}', ['uses' => 'ArticleController@destroy'])->name('article.delete');
+});
+
+// Category
+Route::group(['prefix' => 'category', 'namespace' => 'Frontend', 'middleware' => 'auth'], function () {
+    Route::get('/', function () {
+        // return "Hello World";
+        return redirect()->route('categories');
+    });
+    Route::get('lists', ['uses' => 'CategoryController@index'])->name('categories');
+    Route::get('show/{id}', ['uses' => 'CategoryController@show'])->name('category.show');
+    // create article
+    Route::get('create', ['uses' => 'CategoryController@create'])->name('category.create');
+    Route::post('store', ['uses' => 'CategoryController@store'])->name('category.store');
+    // update article
+    Route::get('edit/{id}', ['uses' => 'CategoryController@edit'])->name('category.edit');
+    Route::put('update/{id}', ['uses' => 'CategoryController@update'])->name('category.update');
+    // // delete article
+    Route::delete('destroy/{id}', ['uses' => 'CategoryController@destroy'])->name('category.delete');
 });

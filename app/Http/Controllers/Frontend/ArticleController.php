@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Article;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ArticleController extends Controller
 {
@@ -35,7 +34,6 @@ class ArticleController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -67,6 +65,7 @@ class ArticleController extends Controller
     public function show($id)
     {
         $article = Article::findOrFail($id);
+
         return view('article.show', ['article' => $article]);
     }
 
@@ -79,13 +78,13 @@ class ArticleController extends Controller
     public function edit($id)
     {
         $article = Article::findOrFail($id);
+
         return view('article.edit')->with(['article' => $article]);
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  \App\Models\Article  $article
      * @return \Illuminate\Http\Response
      */
@@ -95,7 +94,7 @@ class ArticleController extends Controller
         $request->validate([
             'name' => 'required|string|min:3',
             'description' => 'required|string|min:30',
-            'image' => 'nullable|mimes:jpg,png,jpeg'
+            'image' => 'nullable|mimes:jpg,png,jpeg',
         ]);
 
         $article = Article::findOrFail($id);
@@ -116,13 +115,12 @@ class ArticleController extends Controller
         }
 
         $article->update([
-            "name" => $request->input("name"),
-            "description" => $request->input("description"),
+            'name' => $request->input('name'),
+            'description' => $request->input('description'),
         ]);
 
         return redirect()->route('article.edit', ['id' => $article->id])->with('success', 'Article updated successfully');
     }
-
 
     /**
      * Remove the specified resource from storage.
@@ -132,7 +130,6 @@ class ArticleController extends Controller
      */
     public function destroy($id)
     {
-
         // Delete the article and its associated tags
         $article = Article::findOrFail($id);
         $article->delete();

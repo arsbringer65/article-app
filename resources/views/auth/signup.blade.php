@@ -1,24 +1,41 @@
-@extends('layout.app')
+@extends('_layout.app')
 
-@section('title', 'Signin')
+@section('title', 'Signup')
 
-@section
-<div>
-    <h1 class="text-center">Login</h1>
-    <form action="{{ route('view.register') }}" method="POST">
-        @csrf
-        <label for="firstname">Firstname: </label>
-        <input type="text" id="firstname" name="firstname"><br><br>
-        <label for="middlename">Middlename: </label>
-        <input type="text" id="middlename" name="middlename"><br><br>
-        <label for="lastname">Lastname: </label>
-        <input type="text" id="lastname" name="lastname"><br><br>
-        <label for="email">Email: </label>
-        <input type="email" id="email" name="email"><br><br>
-        <label for="password">Password: </label>
-        <input type="password" id=  "password" name="password"><br><br>
-        <button type="submit">Log in</button>
-    </form>
-    <a href="/register">Don't have an account? Sign up!</a>
-</div>
+@section('content')
+    <div>
+        <h1 class="text-center">@yield('title')</h1>
+        <div class="card p-3 w-50 m-auto">
+            <form action="{{ route('auth.register') }}" method="POST">
+                @csrf
+                <div>
+                    <label for="firstname">Firstname: </label>
+                    <input class="form-control" type="text" id="firstname" name="firstname">
+                </div>
+                <div>
+                    <label for="middlename">Middlename: </label>
+                    <input class="form-control" type="text" id="middlename" name="middlename">
+                </div>
+                <div>
+                    <label for="lastname">Lastname: </label>
+                    <input class="form-control" type="text" id="lastname" name="lastname">
+                </div>
+                <div>
+                    <label for="email">Email: </label>
+                    <input class="form-control" type="email" id="email" name="email">
+                </div>
+                <div>
+                    <label for="password">Password: </label>
+                    <input class="form-control" type="password" id="password" name="password"><br><br>
+                </div>
+                <div>
+                    <label for="password">Password: </label>
+                    <input class="form-control" type="password" id="password_confirmation"
+                        name="password_confirmation"><br><br>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Sign-Up</button>
+            </form>
+            <a href="{{ route('auth.view.login') }}">Have an account? Sign-in!</a>
+        </div>
+    </div>
 @endsection
