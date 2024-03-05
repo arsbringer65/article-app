@@ -13,15 +13,23 @@ return new class extends Migration
      */
     public function up()
     {
+
+        // Disable foreign key checks
+        Schema::disableForeignKeyConstraints();
+
         Schema::create('articles', function (Blueprint $table) {
             $table->id();
             $table->index('user_id');
+            $table->index('category_id');
             $table->foreignId('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreignId('category_id')->references('id')->on('categories')->onDelete('cascade');
             $table->string('name');
             $table->text('description');
             $table->string('image')->nullable();
             $table->timestamps();
         });
+
+        Schema::enableForeignKeyConstraints();
     }
 
     /**

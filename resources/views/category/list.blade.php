@@ -1,13 +1,13 @@
 {{-- @dd(auth()->user()) --}}
 @extends('_layout.app')
-@section('title', 'List of Articles')
+@section('title', 'List of Categories')
 @section('content')
 
     <div>
         <div class="d-flex justify-content-between mb-3">
             <h1 class="mr-auto">@yield('title')</h1>
             <button type="button" class="btn btn-primary ct-btn-primary ct-bg-color-dark rounded-pill w-25"
-                onclick="location.href='{{ route('article.create') }}'">Create</button>
+                onclick="location.href='{{ route('category.create') }}'">Create</button>
         </div>
         <x-messages />
 
@@ -16,11 +16,11 @@
         <div class="row">
 
 
-            @if ($articles->count() <= 0)
-                <p>No articles yet.</p>
+            @if ($categories->count() <= 0)
+                <p>No category yet.</p>
             @endif
-            @foreach ($articles as $article)
-                <x-article.article-card :article="$article" />
+            @foreach ($categories as $category)
+                <x-category.category-card :category="$category" />
             @endforeach
 
         </div>

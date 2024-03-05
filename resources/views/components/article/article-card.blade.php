@@ -1,4 +1,4 @@
-<div class="col-sm mt-3">
+<div class="col-sm-4 mt-3">
     <div class="card"">
         <img src="{{ $article->image }}" class="card-img-top" alt="...">
         <div class="card-body">

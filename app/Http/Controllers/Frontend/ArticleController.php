@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -28,7 +29,8 @@ class ArticleController extends Controller
      */
     public function create()
     {
-        return view('article.create');
+        $categories = Category::all();
+        return view('article.create', compact('categories'));
     }
 
     /**
@@ -38,10 +40,12 @@ class ArticleController extends Controller
      */
     public function store(Request $request)
     {
+        $user = auth()->user()->id;
         // dd($request->all());
         $article = new Article();
         $article->name = $request->input('name');
         $article->description = $request->input('description');
+        $article->category_id = $request->input('category_id');
         // $article->image = $request->input('image');
 
         if ($request->hasFile('image')) {
@@ -50,7 +54,7 @@ class ArticleController extends Controller
             $requestData['image'] = url('storage/' . $imagePath); // Full path
         }
         $article->image = $requestData['image'];
-        // $article->user_id = 2;
+        $article->user_id = $user;
         $article->save();
 
         return redirect()->route('articles')->with('success', 'Article Created Successfully!');

@@ -9,6 +9,14 @@
             <form action="{{ route('article.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="mb-3">
+                    <select class="form-select" aria-label="Default select example" name="category_id">
+                        <option disabled selected>Select Category</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}">{{ $category->category_name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
                     <input type="text" class="form-control" name="name" required>
                 </div>

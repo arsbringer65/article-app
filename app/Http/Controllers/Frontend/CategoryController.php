@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
@@ -14,7 +15,9 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        //
+        $categories = Category::all();
+        // $categorys = Auth::user()->category ?? 'No  categorys yet';
+        return view('category.list', compact('categories'));
     }
 
     /**
@@ -24,62 +27,91 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        //
+        return view('category.create');
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
-        //
+        $user = auth()->user()->id;
+        // dd($request->all());
+        $category = new category();
+        $category->category_name = $request->input('category_name');
+        $category->user_id = $user;
+        $category->save();
+
+        return redirect()->route('categories')->with('success', 'Category Created Successfully!');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  \App\Models\category  $category
      * @return \Illuminate\Http\Response
      */
     public function show($id)
     {
-        //
+        $category = category::with('article')->findOrFail($id);
+
+
+        return view('category.show', ['category' => $category]);
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  \App\Models\category  $category
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
     {
-        //
+        $category = category::findOrFail($id);
+
+        return view('category.edit')->with(['category' => $category]);
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  \App\Models\category  $category
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
     {
-        //
+        // @dd($request);
+
+        $request->validate([
+            'category_name' => 'required|string|min:3',
+        ]);
+
+        $category = category::findOrFail($id);
+
+        $category->update([
+            'category_name' => $request->input('category_name'),
+        ]);
+
+        return redirect()->route('category.edit', ['id' => $category->id])->with('success', 'Category updated successfully');
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  \App\Models\category  $category
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)
     {
+        // Delete the category and its associated tags
+        $category = category::findOrFail($id);
+        $category->delete();
+
+        // Return a success message
+        return redirect()->route('categorys')->with('success', 'The Category has been  deleted!');
+        // return response(['message' => 'Deleted Successfully']);
         //
     }
 }
