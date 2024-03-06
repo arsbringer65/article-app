@@ -6,7 +6,7 @@
     {{-- @dd($category) --}}
     <div>
         <div class="d-flex justify-content-between">
-            <h1>@yield('title') {{ $category->category_name }}</h1>
+            <h1>@yield('title') {{ $category->name }}</h1>
             <input class="btn btn-primary ct-btn-primary rounded-pill w-25" type="button" value="Back"
                 onclick="location.href='{{ route('category.show', ['id' => $category]) }}'" />
         </div>
@@ -20,8 +20,7 @@
 
                 <br>
                 <div class="mb-3">
-                    <input class="form-control" type="text" name="category_name" id="name"
-                        value="{{ $category->category_name }}">
+                    <input class="form-control" type="text" name="name" id="name" value="{{ $category->name }}">
                 </div>
 
                 <input class="btn btn-primary ct-bg-color-dark rounded-pill" type="submit" value="Update">

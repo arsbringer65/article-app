@@ -14,17 +14,17 @@ return new class extends Migration
     public function up()
     {
 
-        Schema::disableForeignKeyConstraints();
+        // Schema::disableForeignKeyConstraints();
 
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-            $table->index('user_id');
-            $table->foreignId('user_id')->references('id')->on('users')->onDelete('cascade');
-            $table->string('category_name');
+            // $table->index('user_id');
+            // $table->foreignId('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->string('name');
             $table->timestamps();
         });
 
-        Schema::enableForeignKeyConstraints();
+        // Schema::enableForeignKeyConstraints();
     }
 
     /**

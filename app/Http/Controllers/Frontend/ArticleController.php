@@ -18,8 +18,9 @@ class ArticleController extends Controller
     public function index()
     {
         $articles = Article::all();
+        $categories = Category::all();
         // $articles = Auth::user()->article ?? 'No  articles yet';
-        return view('article.list', compact('articles'));
+        return view('article.list', ['articles' => $articles, 'categories' => $categories]);
     }
 
     /**
@@ -40,6 +41,12 @@ class ArticleController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'name' => 'required|string',
+            'description' => 'required|string',
+            'image' => 'required|mimes:jpg,png,jpeg',
+            'category_id' => 'required|string'
+        ]);
         $user = auth()->user()->id;
         // dd($request->all());
         $article = new Article();
@@ -58,6 +65,7 @@ class ArticleController extends Controller
         $article->save();
 
         return redirect()->route('articles')->with('success', 'Article Created Successfully!');
+        // return redirect()->back()->with('success', 'Article Created Successfully!');
     }
 
     /**
@@ -72,6 +80,13 @@ class ArticleController extends Controller
 
         return view('article.show', ['article' => $article]);
     }
+    public function show_by_category($id)
+    {
+        $categories = Category::all();
+        $articles = Category::with('article')->findOrFail($id);
+
+        return view('article.categorized', ['articles' => $articles, 'categories' => $categories]);
+    }
 
     /**
      * Show the form for editing the specified resource.
@@ -82,8 +97,9 @@ class ArticleController extends Controller
     public function edit($id)
     {
         $article = Article::findOrFail($id);
+        $categories = Category::all();
 
-        return view('article.edit')->with(['article' => $article]);
+        return view('article.edit')->with(['article' => $article, 'categories' => $categories]);
     }
 
     /**
@@ -96,13 +112,13 @@ class ArticleController extends Controller
     {
         // @dd($request);
         $request->validate([
-            'name' => 'required|string|min:3',
-            'description' => 'required|string|min:30',
+            'name' => 'required|string',
+            'description' => 'required|string',
             'image' => 'nullable|mimes:jpg,png,jpeg',
+            'category_id' => 'nullable|string'
         ]);
 
         $article = Article::findOrFail($id);
-
         if ($request->hasFile('image')) {
             // Delete old image if it exists
             if ($article->image) {
@@ -118,12 +134,18 @@ class ArticleController extends Controller
             $article->image = url('storage/' . $imagePath);
         }
 
+
+
         $article->update([
             'name' => $request->input('name'),
             'description' => $request->input('description'),
+            'category_id' => $request->input('category_id'),
         ]);
 
+        // @dd($request);
+
         return redirect()->route('article.edit', ['id' => $article->id])->with('success', 'Article updated successfully');
+        // return redirect()->route('articles')->with('success', 'Article updated successfully');
     }
 
     /**

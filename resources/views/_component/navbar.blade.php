@@ -10,6 +10,9 @@
                 <li class="nav-item">
                     <a class="nav-link ct-txt-color-light" href="">Profile</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link ct-txt-color-light" href="{{ route('categories') }}">Category</a>
+                </li>
                 <li class="nav-item m-auto ">
                     <form action="{{ route('auth.logout') }}" method="POST">
                         @csrf

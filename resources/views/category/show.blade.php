@@ -10,10 +10,10 @@
             onclick="location.href='{{ route('categories') }}'" />
     </div>
 
-    <div class="card mt-3 w-75 m-auto">
+    <div class="card mt-3">
 
         <div class="card-body">
-            <h5 class="card-title">{{ $category->category_name }}</h5>
+            <h5 class="card-title">{{ $category->name }}</h5>
             <a href="{{ route('category.edit', ['id' => $category]) }}"
                 class="btn btn-primary ct-btn-primary rounded-pill">Edit</a>
             <form class="d-inline" action="{{ route('category.delete', ['id' => $category]) }}" method="POST">
@@ -23,12 +23,22 @@
             </form>
 
         </div>
+
         {{-- @dd($category->article) --}}
+
+    </div>
+    <div class="w-100 pd-3 pt-3"></div>
+
+    <div class="d-flex justify-content-between">
+        <h2>Articles</h2>
+    </div>
+
+    <div class="card">
         @foreach ($category->article as $article)
             <div class="card-body">
                 <h5 class="card-title">{{ $article->name }}</h5>
-                <a href="{{ route('article.edit', ['id' => $article]) }}"
-                    class="btn btn-primary ct-btn-primary rounded-pill">Edit</a>
+                <a href="{{ route('article.show', ['id' => $article]) }}"
+                    class="btn btn-primary ct-btn-primary rounded-pill">Details</a>
                 {{-- <form class="d-inline" action="{{ route('category.delete', ['id' => $article]) }}" method="POST">
                     @csrf
                     @method('DELETE')

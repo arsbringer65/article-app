@@ -13,6 +13,8 @@ class Article extends Model
         'name',
         'description',
         'image',
+        'category_id',
+        'user_id'
     ];
 
     public function user()

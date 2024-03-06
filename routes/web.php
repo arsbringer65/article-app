@@ -34,19 +34,29 @@ Route::group(['prefix' => 'auth', 'namespace' => 'Frontend'], function () {
     Route::post('logout', ['uses' => 'AuthController@signout'])->name('auth.logout');
 });
 
+// Admin
+Route::group(['prefix' => 'admin', 'namespace' => 'Frontend', 'middleware' => 'auth'], function () {
+    Route::get('/', function () {
+        // return "Hello World";
+        return redirect()->route('categories');
+    });
+});
+
+
 Route::group(['prefix' => 'article', 'namespace' => 'Frontend', 'middleware' => 'auth'], function () {
     Route::get('/', function () {
         // return "Hello World";
         return redirect()->route('articles');
     });
     Route::get('lists', ['uses' => 'ArticleController@index'])->name('articles');
+    Route::get('lists/category/{id}', ['uses' => 'ArticleController@show_by_category'])->name('article.category');
     Route::get('show/{id}', ['uses' => 'ArticleController@show'])->name('article.show');
     // create article
     Route::get('create', ['uses' => 'ArticleController@create'])->name('article.create');
     Route::post('store', ['uses' => 'ArticleController@store'])->name('article.store');
     // update article
     Route::get('edit/{id}', ['uses' => 'ArticleController@edit'])->name('article.edit');
-    Route::put('update/{id}', ['uses' => 'ArticleController@update'])->name('article.update');
+    Route::put('updating/{id}', ['uses' => 'ArticleController@update'])->name('article.update');
     // // delete article
     Route::delete('destroy/{id}', ['uses' => 'ArticleController@destroy'])->name('article.delete');
 });
@@ -57,7 +67,7 @@ Route::group(['prefix' => 'category', 'namespace' => 'Frontend', 'middleware' =>
         // return "Hello World";
         return redirect()->route('categories');
     });
-    Route::get('lists', ['uses' => 'CategoryController@index'])->name('categories');
+    Route::get('/lists', ['uses' => 'CategoryController@index'])->name('categories');
     Route::get('show/{id}', ['uses' => 'CategoryController@show'])->name('category.show');
     // create article
     Route::get('create', ['uses' => 'CategoryController@create'])->name('category.create');

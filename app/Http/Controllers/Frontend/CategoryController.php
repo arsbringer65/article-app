@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Validation\ValidationException;
+
 
 class CategoryController extends Controller
 {
@@ -40,8 +43,8 @@ class CategoryController extends Controller
         $user = auth()->user()->id;
         // dd($request->all());
         $category = new category();
-        $category->category_name = $request->input('category_name');
-        $category->user_id = $user;
+        $category->name = $request->input('name');
+        // $category->user_id = $user;
         $category->save();
 
         return redirect()->route('categories')->with('success', 'Category Created Successfully!');
@@ -80,22 +83,25 @@ class CategoryController extends Controller
      * @param  \App\Models\category  $category
      * @return \Illuminate\Http\Response
      */
+
+
     public function update(Request $request, $id)
     {
-        // @dd($request);
+        // dd($request); // Check the request data
 
         $request->validate([
-            'category_name' => 'required|string|min:3',
+            'name' => 'required|string|min:3',
         ]);
 
-        $category = category::findOrFail($id);
+        $category = Category::findOrFail($id);
 
         $category->update([
-            'category_name' => $request->input('category_name'),
+            'name' => $request->input('name'),
         ]);
 
         return redirect()->route('category.edit', ['id' => $category->id])->with('success', 'Category updated successfully');
     }
+
 
     /**
      * Remove the specified resource from storage.

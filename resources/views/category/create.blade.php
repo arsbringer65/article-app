@@ -10,7 +10,7 @@
                 @csrf
                 <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
-                    <input type="text" class="form-control" name="category_name" required>
+                    <input type="text" class="form-control" name="name" required>
                 </div>
 
                 <div class="d-grid gap-2 mb-3">
