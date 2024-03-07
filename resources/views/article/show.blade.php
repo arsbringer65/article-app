@@ -11,7 +11,7 @@
     </div>
 
     <div class="card mt-3 w-75 m-auto">
-        <img class="w-75 m-auto p-3" src="{{ $article->image }}" class="card-img-top" alt="...">
+        <img class="w-75 m-auto p-3" src="{{ $article->path }}" class="card-img-top" alt="...">
 
         <div class="card-body">
             <h5 class="card-title">{{ $article->name }}</h5>

@@ -14,7 +14,7 @@
         <x-messages />
 
         <div class="card p-3 w-75 mx-auto mt-3">
-            <img class="card-img-top" src="{{ $article->image }}" alt="No Image Found">
+            <img class="card-img-top" src="{{ $article->path }}" alt="No Image Found">
 
             <form action="{{ route('article.update', ['id' => $article->id]) }}" method="POST"
                 enctype="multipart/form-data">
@@ -29,7 +29,7 @@
                         @foreach ($categories as $category)
                             @if ($article->category_id == $category->id)
                                 <option selected value="{{ $category->id }}">
-                                    {{ $category->category_name }}</option>
+                                    {{ $category->name }}</option>
                             @else
                                 <option value="{{ $category->id }}">{{ $category->category_name }}</option>
                             @endif

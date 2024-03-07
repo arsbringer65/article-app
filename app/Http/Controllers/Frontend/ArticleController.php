@@ -60,7 +60,9 @@ class ArticleController extends Controller
             $imagePath = $request->file('image')->storeAs('images', $imageName, 'public');
             $requestData['image'] = url('storage/' . $imagePath); // Full path
         }
-        $article->image = $requestData['image'];
+        $article->path = $requestData['image'];
+        $article->directory = $imagePath;
+        $article->filename = $imageName;
         $article->user_id = $user;
         $article->save();
 
@@ -131,7 +133,9 @@ class ArticleController extends Controller
             // Handle the new image
             $imageName = uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
             $imagePath = $request->file('image')->storeAs('images', $imageName, 'public');
-            $article->image = url('storage/' . $imagePath);
+            $article->path = url('storage/' . $imagePath);
+            $article->directory = $imagePath;
+            $article->filename = $imageName;
         }
 
 

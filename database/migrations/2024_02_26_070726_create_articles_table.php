@@ -25,7 +25,10 @@ return new class extends Migration
             $table->foreignId('category_id')->references('id')->on('categories')->onDelete('cascade');
             $table->string('name');
             $table->text('description');
-            $table->string('image')->nullable();
+            // $table->string('image')->nullable();
+            $table->string('path')->nullable();
+            $table->string('directory')->nullable();
+            $table->string('filename')->nullable();
             $table->timestamps();
         });
 
