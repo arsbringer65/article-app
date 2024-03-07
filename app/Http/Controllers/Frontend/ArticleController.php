@@ -53,18 +53,20 @@ class ArticleController extends Controller
         $article->name = $request->input('name');
         $article->description = $request->input('description');
         $article->category_id = $request->input('category_id');
+        $article->user_id = $user;
+        $article->save();
         // $article->image = $request->input('image');
 
         if ($request->hasFile('image')) {
             $imageName = uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
             $imagePath = $request->file('image')->storeAs('images', $imageName, 'public');
             $requestData['image'] = url('storage/' . $imagePath); // Full path
+            $article->path = $requestData['image'];
+            $article->directory = $imagePath;
+            $article->filename = $imageName;
+            $article->save();
         }
-        $article->path = $requestData['image'];
-        $article->directory = $imagePath;
-        $article->filename = $imageName;
-        $article->user_id = $user;
-        $article->save();
+
 
         return redirect()->route('articles')->with('success', 'Article Created Successfully!');
         // return redirect()->back()->with('success', 'Article Created Successfully!');

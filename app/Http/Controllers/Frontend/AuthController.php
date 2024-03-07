@@ -47,7 +47,7 @@ class AuthController extends Controller
     {
         $validated_data = $request->validate([
             'firstname' => 'required|min:3|string',
-            'middlename' => 'required|min:3|string',
+            'middlename' => 'nullable|min:3|string',
             'lastname' => 'required|min:3|string',
             'email' => 'required|email|unique:users',
             'password' => 'required|confirmed|min:8',
@@ -63,7 +63,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('articles');
+        return redirect()->route('articles')->with('success', 'User registered successfully and logged in!');
     }
 
     public function signup()
@@ -77,7 +77,7 @@ class AuthController extends Controller
 
         // Auth::logout();
         $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $request->session()->regenerate();
 
         return redirect()->route('auth.view.login')->with('success', 'You have successfully logged out!');
     }

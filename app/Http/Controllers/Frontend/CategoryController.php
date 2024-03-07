@@ -116,7 +116,7 @@ class CategoryController extends Controller
         $category->delete();
 
         // Return a success message
-        return redirect()->route('categorys')->with('success', 'The Category has been  deleted!');
+        return redirect()->route('categories')->with('success', 'The Category has been  deleted!');
         // return response(['message' => 'Deleted Successfully']);
         //
     }

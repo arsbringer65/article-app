@@ -8,7 +8,7 @@
                     <a class="nav-link active ct-txt-color-light" href="{{ route('articles') }}">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link ct-txt-color-light" href="">Profile</a>
+                    <a class="nav-link ct-txt-color-light" href="{{ route('profile.show') }}">Profile</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link ct-txt-color-light" href="{{ route('categories') }}">Category</a>

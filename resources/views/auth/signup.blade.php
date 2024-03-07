@@ -6,6 +6,7 @@
     <div>
         <h1 class="text-center">@yield('title')</h1>
         <div class="card p-3 w-50 m-auto">
+            <x-messages />
             <form action="{{ route('auth.register') }}" method="POST">
                 @csrf
                 <div>
@@ -29,7 +30,7 @@
                     <input class="form-control" type="password" id="password" name="password"><br><br>
                 </div>
                 <div>
-                    <label for="password">Password: </label>
+                    <label for="password">Password Comfirmation: </label>
                     <input class="form-control" type="password" id="password_confirmation"
                         name="password_confirmation"><br><br>
                 </div>
