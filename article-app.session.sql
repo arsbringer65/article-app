@@ -1,5 +1,13 @@
 --@block
 SELECT *
-FROM articles --@block
+FROM articles;
+
+
+--@block
 SELECT *
-FROM articles
+FROM categories;
+
+
+--@block
+SELECT *
+FROM users;

@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ArticleRequest;
 use App\Models\Article;
 use App\Models\Category;
+use App\Services\Helper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -39,14 +41,14 @@ class ArticleController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(ArticleRequest $request)
     {
-        $request->validate([
-            'name' => 'required|string',
-            'description' => 'required|string',
-            'image' => 'required|mimes:jpg,png,jpeg',
-            'category_id' => 'required|string'
-        ]);
+        // $request->validate([
+        //     'name' => 'required|string',
+        //     'description' => 'required|string',
+        //     'image' => 'required|mimes:jpg,png,jpeg',
+        //     'category_id' => 'required|string'
+        // ]);
         $user = auth()->user()->id;
         // dd($request->all());
         $article = new Article();
@@ -57,18 +59,28 @@ class ArticleController extends Controller
         $article->save();
         // $article->image = $request->input('image');
 
+        // if ($request->hasFile('image')) {
+        //     $imageName = uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
+        //     $imagePath = $request->file('image')->storeAs('images', $imageName, 'public');
+        //     $requestData['image'] = url('storage/' . $imagePath); // Full path
+        //     $article->path = $imagePath;
+        //     $article->directory = $requestData['image'];
+        //     $article->filename = $imageName;
+        //     $article->save();
+        // }
+
         if ($request->hasFile('image')) {
-            $imageName = uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
-            $imagePath = $request->file('image')->storeAs('images', $imageName, 'public');
-            $requestData['image'] = url('storage/' . $imagePath); // Full path
-            $article->path = $requestData['image'];
-            $article->directory = $imagePath;
-            $article->filename = $imageName;
+            $image = Helper::upload_image($request->file('image', $article->id ),"upload/article");
+            $article->path = $image['path'];
+            $article->directory = $image['directory'];
+            $article->filename = $image['filename'];
             $article->save();
         }
 
-
         return redirect()->route('articles')->with('success', 'Article Created Successfully!');
+
+     
+
         // return redirect()->back()->with('success', 'Article Created Successfully!');
     }
 
@@ -88,8 +100,9 @@ class ArticleController extends Controller
     {
         $categories = Category::all();
         $articles = Category::with('article')->findOrFail($id);
+        // $categories = Category::with('article')->findOrFail($id);
 
-        return view('article.categorized', ['articles' => $articles, 'categories' => $categories]);
+        return view('article.categorized', ['categories' => $categories, 'articles'=> $articles]);
     }
 
     /**
@@ -112,15 +125,15 @@ class ArticleController extends Controller
      * @param  \App\Models\Article  $article
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(ArticleRequest $request, $id)
     {
         // @dd($request);
-        $request->validate([
-            'name' => 'required|string',
-            'description' => 'required|string',
-            'image' => 'nullable|mimes:jpg,png,jpeg',
-            'category_id' => 'nullable|string'
-        ]);
+        // $request->validate([
+        //     'name' => 'required|string',
+        //     'description' => 'required|string',
+        //     'image' => 'nullable|mimes:jpg,png,jpeg',
+        //     'category_id' => 'nullable|string'
+        // ]);
 
         $article = Article::findOrFail($id);
         if ($request->hasFile('image')) {

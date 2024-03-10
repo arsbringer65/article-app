@@ -20,6 +20,7 @@
                     <li><a class="dropdown-item" href="{{ route('articles') }}">All Articles</a>
                     </li>
                     @foreach ($categories as $category)
+                    {{-- {{ dd($category) }} --}}
                         <x-category-selector :category="$category" />
                     @endforeach
                 </ul>

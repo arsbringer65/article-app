@@ -211,6 +211,10 @@ return [
     'aliases' => Facade::defaultAliases()->merge([
         // 'ExampleClass' => App\Example\ExampleClass::class,
         'Helper' => App\Services\Helper::class,
+        'Image' => Intervention\Image\Facades\Image::class,
+        'Carbon' => Carbon\Carbon::class,
+        'Str' => \Illuminate\Support\Str::class,
+
     ])->toArray(),
 
 ];
