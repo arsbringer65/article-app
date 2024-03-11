@@ -32,7 +32,7 @@
         </div>
         <div class="row">
 
-
+            <h2>{{ $category->name }}</h2>
             @if ($articles->article->count() <= 0)
                 <p>No articles yet.</p>
             @endif

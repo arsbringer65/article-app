@@ -94,14 +94,16 @@ class ArticleController extends Controller
     {
         $article = Article::findOrFail($id);
 
-        return view('article.show', ['article' => $article]);
+    return view('article.show', ['article' => $article]);
     }
+    
     public function show_by_category($id)
     {
         $categories = Category::all();
         $articles = Category::with('article')->findOrFail($id);
-        // $categories = Category::with('article')->findOrFail($id);
+        // $categories = Category::with('article')->findOrFail($id)->get();
 
+        // return view('article.categorized', ['categories' => $categories]);
         return view('article.categorized', ['categories' => $categories, 'articles'=> $articles]);
     }
 
@@ -136,21 +138,29 @@ class ArticleController extends Controller
         // ]);
 
         $article = Article::findOrFail($id);
-        if ($request->hasFile('image')) {
-            // Delete old image if it exists
-            if ($article->image) {
-                $oldImagePath = public_path(parse_url($article->image, PHP_URL_PATH));
-                if (file_exists($oldImagePath)) {
-                    unlink($oldImagePath);
-                }
-            }
+        // if ($request->hasFile('image')) {
+        //     // Delete old image if it exists
+        //     if ($article->image) {
+        //         $oldImagePath = public_path(parse_url($article->image, PHP_URL_PATH));
+        //         if (file_exists($oldImagePath)) {
+        //             unlink($oldImagePath);
+        //         }
+        //     }
 
-            // Handle the new image
-            $imageName = uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
-            $imagePath = $request->file('image')->storeAs('images', $imageName, 'public');
-            $article->path = url('storage/' . $imagePath);
-            $article->directory = $imagePath;
-            $article->filename = $imageName;
+        //     // Handle the new image
+        //     $imageName = uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
+        //     $imagePath = $request->file('image')->storeAs('images', $imageName, 'public');
+        //     $article->path = url('storage/' . $imagePath);
+        //     $article->directory = $imagePath;
+        //     $article->filename = $imageName;
+        // }
+
+        if ($request->hasFile('image')) {
+            $image = Helper::upload_image($request->file('image', $article->id ),"upload/article");
+            $article->path = $image['path'];
+            $article->directory = $image['directory'];
+            $article->filename = $image['filename'];
+            $article->save();
         }
 
 

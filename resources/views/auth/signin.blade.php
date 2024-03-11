@@ -6,7 +6,7 @@
 @section('content')
     <div>
         <h1 class="text-center">Login</h1>
-        <div class="card p-3 w-50 m-auto">
+        <div class="card p-3 m-auto" style="width: 18em; min-width:50%;">
             <form action="{{ route('auth.login') }}" method="POST">
                 @csrf
 

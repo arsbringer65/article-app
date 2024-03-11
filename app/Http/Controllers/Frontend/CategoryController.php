@@ -58,7 +58,7 @@ class CategoryController extends Controller
      */
     public function show($id)
     {
-        $category = category::with('article')->findOrFail($id);
+        $category = Category::with('article')->findOrFail($id);
 
 
         return view('category.show', ['category' => $category]);

@@ -15,7 +15,7 @@ return new class extends Migration
     {
 
         // Disable foreign key checks
-        Schema::disableForeignKeyConstraints();
+        // Schema::disableForeignKeyConstraints();
 
         Schema::create('articles', function (Blueprint $table) {
             $table->id();
@@ -32,7 +32,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::enableForeignKeyConstraints();
+        // Schema::enableForeignKeyConstraints();
     }
 
     /**

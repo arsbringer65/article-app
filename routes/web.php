@@ -39,6 +39,7 @@ Route::group(['namespace' => 'Frontend'], function () {
     });
 
     Route::group(['middleware' => ['auth']], function () {
+        
         // Admin
         Route::group(['prefix' => 'admin'], function () {
             Route::get('/', function () {

@@ -9,7 +9,7 @@
         <div class="card-body">
             <p>{{ $article->category->name }}</p>
             <a href="{{ route('article.show', ['id' => $article]) }}"
-                class="btn btn-primary ct-btn-primary rounded-pill">Details</a>
+                class="btn btn-primary ct-btn-secondary rounded-pill">Details</a>
         </div>
     </div>
 </div>

@@ -14,6 +14,8 @@
         {{-- <img class="w-75 m-auto p-3" src="{{ $article->path }}" class="card-img-top" alt="..."> --}}
 
         <div class="card-body">
+            {{-- <img src="..." class="rounded-circle" alt="..."> --}}
+            <input type="file"></input>
             <h5 class="card-title">Fullname</h5>
             <p class="card-text">{{ $user->firstname }} {{ $user->middlename ? $user->middlename : '' }}
                 {{ $user->lastname }}</p>

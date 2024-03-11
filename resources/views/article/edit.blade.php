@@ -7,14 +7,17 @@
     <div>
         <div class="d-flex justify-content-between">
             <h1>@yield('title') {{ $article->name }}</h1>
-            <input class="btn btn-primary ct-btn-primary rounded-pill w-25" type="button" value="Back"
+            <input class="btn btn-primary ct-btn-secondary rounded-pill w-25" type="button" value="Back"
                 onclick="location.href='{{ route('article.show', ['id' => $article]) }}'" />
         </div>
 
         <x-messages />
 
-        <div class="card p-3 w-75 mx-auto mt-3">
-            <img class="card-img-top" src="{{ $article->path }}" alt="No Image Found">
+        <div class="card p-3 mx-auto mt-3" style="width: 18em; min-width:50%;">
+
+            <img class="card-img-top img-fluid" src="{{ $article->directory }}/{{ $article->filename }}" alt="No Image Found">
+
+
 
             <form action="{{ route('article.update', ['id' => $article->id]) }}" method="POST"
                 enctype="multipart/form-data">
@@ -47,7 +50,7 @@
 
                 <input class="form-control" type="file" name="image" accept="image/*"><br>
 
-                <input class="btn btn-primary ct-bg-color-dark rounded-pill" type="submit" value="Update">
+                <input class="btn btn-primary ct-btn-primary rounded-pill" type="submit" value="Update">
             </form>
 
         </div>

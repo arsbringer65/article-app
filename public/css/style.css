@@ -20,6 +20,17 @@ body {
   border: var(--secondary-color) solid 2px;
 }
 
+
+.ct-btn-secondary {
+  background-color: var(--main-color) !important;
+  color: var(--secondary-color);
+  border: var(--secondary-color) solid 2px;
+}
+.ct-btn-secondary:hover {
+  background-color: var(--secondary-color) !important;
+  border: none;
+}
+
 .ct-bg-color-dark {
   background-color: var(--secondary-color);
 }

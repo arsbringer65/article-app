@@ -5,7 +5,7 @@
 @section('content')
     <div>
         <h1 class="text-center">@yield('title')</h1>
-        <div class="card p-3 w-50 m-auto">
+        <div class="card p-3 m-auto" style="width: 18em; min-width:50%;">
             <x-messages />
             <form action="{{ route('auth.register') }}" method="POST">
                 @csrf
