@@ -18,6 +18,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
+        $this->authorize('viewAny', Category::class);
         $categories = Category::all();
         // $categorys = Auth::user()->category ?? 'No  categorys yet';
         return view('category.list', compact('categories'));
@@ -112,7 +113,7 @@ class CategoryController extends Controller
     public function destroy($id)
     {
         // Delete the category and its associated tags
-        $category = category::findOrFail($id);
+        $category = Category::findOrFail($id);
         $category->delete();
 
         // Return a success message

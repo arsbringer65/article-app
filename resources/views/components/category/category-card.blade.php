@@ -5,7 +5,7 @@
         </div>
         <div class="card-body">
             <a href="{{ route('category.show', ['id' => $category]) }}"
-                class="btn btn-primary ct-btn-primary rounded-pill">Details</a>
+                class="btn btn-primary ct-btn-secondary rounded-pill">Details</a>
         </div>
     </div>
 </div>

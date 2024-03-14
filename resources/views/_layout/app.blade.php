@@ -12,6 +12,8 @@
     <header>
 
         @include('_component.navbar')
+        @include( '_component.admin_message' )
+
 
     </header>
 

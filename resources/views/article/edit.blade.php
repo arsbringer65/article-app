@@ -14,8 +14,13 @@
         <x-messages />
 
         <div class="card p-3 mx-auto mt-3" style="width: 18em; min-width:50%;">
-
-            <img class="card-img-top img-fluid" src="{{ $article->directory }}/{{ $article->filename }}" alt="No Image Found">
+            @if ($article->directory)
+                <img src="{{ $article->directory }}/{{ $article->filename }}" class="card-img-top" alt="..."
+                    style="height: 200px; object-fit:cover">
+            @else
+                <img src="{{ asset('assets/noimage.jpg') }}" class="card-img-top" alt="..."
+                    style="height: 200px; object-fit:cover">
+            @endif
 
 
 

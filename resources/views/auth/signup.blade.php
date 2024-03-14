@@ -27,7 +27,7 @@
                 </div>
                 <div>
                     <label for="password">Password: </label>
-                    <input class="form-control" type="password" id="password" name="password"><br><br>
+                    <input class="form-control" type="password" id="password" name="password">
                 </div>
                 <div>
                     <label for="password">Password Comfirmation: </label>

@@ -6,7 +6,7 @@
 
     <div class="d-flex justify-content-between">
         <h1>@yield('title')</h1>
-        <input class="btn btn-primary ct-btn-primary rounded-pill w-25" type="button" value="Back"
+        <input class="btn btn-primary ct-btn-secondary rounded-pill w-25" type="button" value="Back"
             onclick="location.href='{{ route('categories') }}'" />
     </div>
 
@@ -16,11 +16,13 @@
             <h5 class="card-title">{{ $category->name }}</h5>
             <a href="{{ route('category.edit', ['id' => $category]) }}"
                 class="btn btn-primary ct-btn-primary rounded-pill">Edit</a>
-            <form class="d-inline" action="{{ route('category.delete', ['id' => $category]) }}" method="POST">
-                @csrf
-                @method('DELETE')
-                <button class="btn btn-primary bg-danger rounded-circle" type="submit"><i class="bi bi-trash"></i></button>
-            </form>
+            @can('delete', $category)
+                <form class="d-inline" action="{{ route('category.delete', ['id' => $category]) }}" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <button class="btn btn-primary bg-danger rounded-circle" type="submit"><i class="bi bi-trash"></i></button>
+                </form>
+            @endcan
 
         </div>
 

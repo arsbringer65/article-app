@@ -15,18 +15,9 @@
 
         <div class="card-body">
             {{-- <img src="..." class="rounded-circle" alt="..."> --}}
-            <input type="file"></input>
             <h5 class="card-title">Fullname</h5>
             <p class="card-text">{{ $user->firstname }} {{ $user->middlename ? $user->middlename : '' }}
                 {{ $user->lastname }}</p>
-            {{-- <a href="{{ route('article.edit', ['id' => $article]) }}"
-                class="btn btn-primary ct-btn-primary rounded-pill">Edit</a> --}}
-            {{-- <form class="d-inline" action="{{ route('article.delete', ['id' => $article]) }}" method="POST">
-                @csrf
-                @method('DELETE')
-                <button class="btn btn-primary bg-danger rounded-circle" type="submit"><i class="bi bi-trash"></i></button>
-            </form> --}}
-
         </div>
     </div>
 

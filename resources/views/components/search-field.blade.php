@@ -1,0 +1,9 @@
+
+    <div class="col-auto">
+        <label for="search" class="text-black visually-hidden">Password</label>
+        <input class="form-control" type="text" name="search"/>
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-primary ct-btn-primary" type="submit">Search</button>
+    </div>
+

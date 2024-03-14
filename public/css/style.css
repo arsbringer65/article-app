@@ -28,6 +28,7 @@ body {
 }
 .ct-btn-secondary:hover {
   background-color: var(--secondary-color) !important;
+  opacity: 80%;
   border: none;
 }
 

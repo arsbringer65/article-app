@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Article;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -38,6 +39,7 @@ Route::group(['namespace' => 'Frontend'], function () {
         Route::post('logout', ['uses' => 'AuthController@signout'])->name('auth.logout');
     });
 
+    //Protected Routes
     Route::group(['middleware' => ['auth']], function () {
         
         // Admin
@@ -74,6 +76,7 @@ Route::group(['namespace' => 'Frontend'], function () {
                 return redirect()->route('articles');
             });
             Route::get('lists', ['uses' => 'ArticleController@index'])->name('articles');
+            Route::get('my-list', ['uses' => 'ArticleController@my_index'])->name('my.articles');
             Route::get('lists/category/{id}', ['uses' => 'ArticleController@show_by_category'])->name('article.category');
             Route::get('show/{id}', ['uses' => 'ArticleController@show'])->name('article.show');
             // create article

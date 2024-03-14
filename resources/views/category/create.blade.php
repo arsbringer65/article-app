@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="row m-3">
-        <div class="card p-3">
+        <div class="card p-3 mx-auto" style="width: 18rem; min-width: 75%">
             <h1>@yield('title')</h1>
             <form action="{{ route('category.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
@@ -17,7 +17,7 @@
                     <input class="btn btn-primary ct-btn-primary ct-bg-color-dark" type="submit" value="Submit">
                 </div>
             </form>
-            <button class="btn btn-primary ct-btn-primary ct-bg-color-dark" type="button"
+            <button class="btn btn-primary ct-btn-secondary" type="button"
                 onclick="location.href='{{ route('categories') }}'">Back</button>
         </div>
     </div>
