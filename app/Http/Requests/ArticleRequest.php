@@ -14,11 +14,9 @@ class ArticleRequest extends FormRequest
      */
     public function authorize()
     {
-        if(!auth()->user()){
-            return false;
+        if(auth()->user()){
+            return true;
         }
-
-        return true;
     }
 
     /**
@@ -29,8 +27,8 @@ class ArticleRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|string',
-            'description' => 'required|string',
+            'name' => 'required|string|min:3',
+            'description' => 'required|string|min:3',
             'image' => 'nullable|mimes:jpg,png,jpeg',
             'category_id' => 'required|string'
         ];
@@ -39,7 +37,8 @@ class ArticleRequest extends FormRequest
     public function messages()
     {
         return [
-            // 'required'=>'Field is required',
+            // 'required'=>'Yow this is required',
+
             // 'image.required' => 'Field is required'
         ];
     }

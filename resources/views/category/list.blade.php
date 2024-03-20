@@ -19,9 +19,44 @@
             @if ($categories->count() <= 0)
                 <p>No category yet.</p>
             @endif
-            @foreach ($categories as $category)
+            {{-- @foreach ($categories as $category)
                 <x-category.category-card :category="$category" />
-            @endforeach
+            @endforeach --}}
+
+            <div class="card">
+                <table class="table table-borderless">
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Number of Articles</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Action </th>
+                        </tr>
+                    </thead>
+                    <tbody class="p-3">
+                        @foreach ($categories as $category)
+                            <tr>
+                                <td>{{ $category->name }}</td>
+                                {{-- <td>{{ $category->article->count() }}</td> --}}
+                                <td>{{ $category->article_count }}</td>
+                                <td>{{ $category->created_at->format('M d, y') }}</td>
+                                <td>
+                                    <a href="{{ route('category.edit', ['id' => $category]) }}"
+                                        class="btn btn-primary ct-btn-primary rounded-pill">Edit</a>
+                                    <form class="d-inline" action="{{ route('category.delete', ['id' => $category]) }}"
+                                        method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-primary bg-danger rounded-circle" type="submit"><i
+                                                class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+
+                </table>
+            </div>
 
         </div>
 

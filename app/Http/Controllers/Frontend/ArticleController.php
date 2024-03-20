@@ -17,18 +17,63 @@ class ArticleController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    // public function index()
-    // {
-    //     $articles = Article::all();
-    //     $categories = Category::all();
-
-
-    //     // $articles = Auth::user()->article ?? 'No  articles yet';
-    //     return view('article.list', ['articles' => $articles, 'categories' => $categories]);
-    // }
 
     public function index(Request $request)
     {
+        $articles = Article::query();
+        $search = $request->get('search');
+        $category_filter = $request->get('category');
+
+        // If there's a search query, filter articles accordingly
+        if ($search !== null) {
+            $articles->where(function ($query) use ($search) {
+                $query->where('name', 'like', '%' . $search . '%')
+                    ->orWhere('description', 'like', '%' . $search . '%')
+                    ->orWhereHas('category', function ($query) use ($search) {
+                        $query->where('name', 'like', '%' . $search . '%');
+                    });
+            });
+        }
+        if ($category_filter !== null) {
+            $articles->whereHas('category', function ($query) use ($category_filter) {
+                $query->where('id', $category_filter);
+            });
+        }
+
+        // Retrieve the filtered or all articles
+        // $articles = $articles->with('category')->get();
+        $articles = $articles->with('category')->latest()->paginate(6);
+
+        // Lazy load categories if required
+        // $categories = $articles->pluck('category')->unique('id');
+        $categories = Category::all();
+
+        return view('article.list', compact('articles', 'categories', 'category_filter'));
+    }
+
+
+
+    public function load_more(Request $request)
+    {
+        $page = $request->get('page');
+        // Fetch articles for the specified page
+        // $articles = Article::paginate(6, ['*'], 'page', $page);
+        $articles = Article::paginate(6);
+        return view('article.load_more', compact('articles'))->render();
+    }
+
+    public function my_index(Request $request)
+    {
+        // // $articles = Article::all();
+        // $user = Auth::user();
+        // // $articles = Article::query();
+        // $articles = $user->article()->with('category')->latest()->paginate(6);
+
+        // $categories = Category::pluck('name');
+        // // $articles = Auth::user()->article ?? 'No  articles yet';
+        // return view('article.my_list', ['articles' => $articles, 'categories' => $categories]);
+
+
         $articles = Article::query();
         $search = $request->get('search');
         $category_filter = $request->get('category');
@@ -51,44 +96,11 @@ class ArticleController extends Controller
 
         // Retrieve the filtered or all articles
         // $articles = $articles->with('category')->get();
-        $articles = $articles->with('category')->paginate(10);
+        $articles = $articles->where('user_id', Auth::user()->id)->with('category')->latest()->paginate(6);
 
         // Lazy load categories if required
         // $categories = $articles->pluck('category')->unique('id');
         $categories = Category::pluck("name");
-
-        return view('article.list', compact('articles', 'categories'));
-    }
-
-    // public function index(Request $request)
-    // {
-    //     $articles = Article::query();
-    //     $categories = Category::all();
-    //     $search = $request->get('search');
-
-    //     // If there's a search query, filter articles accordingly
-    //     if ($search !== null) {
-    //         $articles->where(function ($query) use ($search) {
-    //             $query->where('name', 'like', '%' . $search . '%')
-    //                 ->orWhere('description', 'like', '%' . $search . '%')
-    //                 ->orWhereHas('category', function ($query) use ($search) {
-    //                     $query->where('name', 'like', '%' . $search . '%');
-    //                 });
-    //         });
-    //     }
-
-    //     // Retrieve the filtered or all articles
-    //     $articles = $articles->get();
-
-    //     return view('article.list', compact('articles', 'categories'));
-    // }
-    public function my_index()
-    {
-        // $articles = Article::all();
-        $articles = Auth::user()->article;
-
-        $categories = Category::all();
-        // $articles = Auth::user()->article ?? 'No  articles yet';
         return view('article.my_list', ['articles' => $articles, 'categories' => $categories]);
     }
 
@@ -110,34 +122,19 @@ class ArticleController extends Controller
      */
     public function store(ArticleRequest $request)
     {
-        // $request->validate([
-        //     'name' => 'required|string',
-        //     'description' => 'required|string',
-        //     'image' => 'required|mimes:jpg,png,jpeg',
-        //     'category_id' => 'required|string'
-        // ]);
-        $user = auth()->user()->id;
         // dd($request->all());
+
+        $user = auth()->user()->id;
         $article = new Article();
         $article->name = $request->input('name');
         $article->description = $request->input('description');
         $article->category_id = $request->input('category_id');
         $article->user_id = $user;
         $article->save();
-        // $article->image = $request->input('image');
 
-        // if ($request->hasFile('image')) {
-        //     $imageName = uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
-        //     $imagePath = $request->file('image')->storeAs('images', $imageName, 'public');
-        //     $requestData['image'] = url('storage/' . $imagePath); // Full path
-        //     $article->path = $imagePath;
-        //     $article->directory = $requestData['image'];
-        //     $article->filename = $imageName;
-        //     $article->save();
-        // }
 
         if ($request->hasFile('image')) {
-            $image = Helper::upload_image($request->file('image', $article->id), "upload/article");
+            $image = Helper::upload_image($request->file('image'), "upload/article");
             $article->path = $image['path'];
             $article->directory = $image['directory'];
             $article->filename = $image['filename'];
@@ -164,15 +161,7 @@ class ArticleController extends Controller
         return view('article.show', ['article' => $article]);
     }
 
-    public function show_by_category($id)
-    {
-        $categories = Category::all();
-        $articles = Category::with('article')->findOrFail($id);
-        // $categories = Category::with('article')->findOrFail($id)->get();
 
-        // return view('article.categorized', ['categories' => $categories]);
-        return view('article.categorized', ['categories' => $categories, 'articles' => $articles]);
-    }
 
     /**
      * Show the form for editing the specified resource.
@@ -196,34 +185,13 @@ class ArticleController extends Controller
      */
     public function update(ArticleRequest $request, $id)
     {
-        // @dd($request);
-        // $request->validate([
-        //     'name' => 'required|string',
-        //     'description' => 'required|string',
-        //     'image' => 'nullable|mimes:jpg,png,jpeg',
-        //     'category_id' => 'nullable|string'
-        // ]);
+
 
         $article = Article::findOrFail($id);
-        // if ($request->hasFile('image')) {
-        //     // Delete old image if it exists
-        //     if ($article->image) {
-        //         $oldImagePath = public_path(parse_url($article->image, PHP_URL_PATH));
-        //         if (file_exists($oldImagePath)) {
-        //             unlink($oldImagePath);
-        //         }
-        //     }
 
-        //     // Handle the new image
-        //     $imageName = uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
-        //     $imagePath = $request->file('image')->storeAs('images', $imageName, 'public');
-        //     $article->path = url('storage/' . $imagePath);
-        //     $article->directory = $imagePath;
-        //     $article->filename = $imageName;
-        // }
 
         if ($request->hasFile('image')) {
-            $image = Helper::upload_image($request->file('image', $article->id), "upload/article");
+            $image = Helper::upload_image($request->file('image'), "upload/article");
             $article->path = $image['path'];
             $article->directory = $image['directory'];
             $article->filename = $image['filename'];
@@ -261,12 +229,4 @@ class ArticleController extends Controller
         // return response(['message' => 'Deleted Successfully']);
         //
     }
-
-    // public function search(Request $request)
-    // {
-    //     $search = $request->get('search');
-    //     $articles = Article::where('title', 'like', '%' . $search . '%')->get();
-
-    //     return view('articles.index', ['articles' => $articles]);
-    // }
 }

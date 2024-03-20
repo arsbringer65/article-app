@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CategoryRequest;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -19,8 +20,8 @@ class CategoryController extends Controller
     public function index()
     {
         $this->authorize('viewAny', Category::class);
-        $categories = Category::all();
-        // $categorys = Auth::user()->category ?? 'No  categorys yet';
+        $categories = Category::withCount('article')
+            ->get();
         return view('category.list', compact('categories'));
     }
 
@@ -39,7 +40,7 @@ class CategoryController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(CategoryRequest $request)
     {
         $user = auth()->user()->id;
         // dd($request->all());

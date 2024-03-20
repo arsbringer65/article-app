@@ -19,7 +19,7 @@
                 </div>
                 <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
-                    <input type="text" class="form-control" name="name">
+                    <input type="text" class="form-control" name="name" @error('name') is-invalid @enderror>
                 </div>
                 <div class="mb-3">
                     <label for="description" class="form-label">Description</label>
@@ -33,7 +33,7 @@
                     <input class="btn btn-primary ct-btn-primary" type="submit" value="Submit">
                 </div>
             </form>
-            <button class="btn btn-primary ct-btn-secondary ct-bg-color-dark" type="button"
+            <button class="btn" type="button"
                 onclick="window.history.back()">Back</button>
         </div>
     </div>

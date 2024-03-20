@@ -29,7 +29,6 @@ Route::group(['namespace' => 'Frontend'], function () {
     // Authentication
     Route::group(['prefix' => 'auth'], function () {
         Route::get('/', function () {
-            // return "Hello World";
             return redirect()->route('auth.view.login');
         });
         Route::post('register', ['uses' => 'AuthController@register'])->name('auth.register');
@@ -77,7 +76,8 @@ Route::group(['namespace' => 'Frontend'], function () {
             });
             Route::get('lists', ['uses' => 'ArticleController@index'])->name('articles');
             Route::get('my-list', ['uses' => 'ArticleController@my_index'])->name('my.articles');
-            Route::get('lists/category/{id}', ['uses' => 'ArticleController@show_by_category'])->name('article.category');
+            Route::get('load-more', 'ArticleController@load_more')->name('articles.load_more');
+            // Route::get('lists/category/{id}', ['uses' => 'ArticleController@show_by_category'])->name('article.category');
             Route::get('show/{id}', ['uses' => 'ArticleController@show'])->name('article.show');
             // create article
             Route::get('create', ['uses' => 'ArticleController@create'])->name('article.create');

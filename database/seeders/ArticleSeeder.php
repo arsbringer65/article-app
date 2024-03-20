@@ -17,28 +17,39 @@ class ArticleSeeder extends Seeder
     public function run()
     {
         // Article::truncate();//clear all data from articles table before seeding new data
-        
+
         $articles = [];
-        for ($i=0; $i < 1000 ; $i++) {  
+        for ($i = 0; $i < 10000; $i++) {
             # code...
             $article = [
-                'name' => "Article Title " . rand(1,100),
-                'description'=>$this->fakeDescription(),
-                'user_id'=>rand(1,2),
-                'category_id' => rand(2,3)
+                'name' => "Article Title " . rand(1, 100),
+                'description' => $this->fakeDescription(),
+                'user_id' => $this->user_id(),
+                'category_id' => $this->category_id(),
             ];
-            
-            array_push($articles,$article);
+
+            array_push($articles, $article);
         }
 
-       Article::insert($articles);
+        Article::insert($articles);
     }
 
-    private function fakeDescription(){
-        $descriptions = ["This is    a description of article number one.",
-                          "Another Description",
-                           "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi quod voluptates eaque",
-                           "A very long and detailed description that should not be cut off by anything"];
+    private function user_id (){
+        $user_id = [1, 2, 3, 4, 5];
+        return $user_id[rand(0, count($user_id) -1)];
+    }
+    private function category_id (){
+        $category_id = [3,6,7];
+        return $category_id[rand(0, count($category_id) -1)];
+    }
+    private function fakeDescription()
+    {
+        $descriptions = [
+            "This is    a description of article number one.", "A Description", "Some Desicription",
+            "Another Description",
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi quod voluptates eaque",
+            "A very long and detailed description that should not be cut off by anything"
+        ];
         return $descriptions[array_rand($descriptions)];
     }
 

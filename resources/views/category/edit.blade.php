@@ -7,8 +7,8 @@
     <div>
         <div class="d-flex justify-content-between">
             <h1>@yield('title') {{ $category->name }}</h1>
-            <input class="btn btn-primary ct-btn-primary rounded-pill w-25" type="button" value="Back"
-                onclick="location.href='{{ route('category.show', ['id' => $category]) }}'" />
+            <input class="btn btn-primary ct-btn-secondary rounded-pill w-25" type="button" value="Back"
+                onclick="location.href='{{ route('categories') }}'" />
         </div>
 
         <div class="card p-3 w-75 mx-auto mt-3">
@@ -23,7 +23,7 @@
                     <input class="form-control" type="text" name="name" id="name" value="{{ $category->name }}">
                 </div>
 
-                <input class="btn btn-primary ct-bg-color-dark rounded-pill" type="submit" value="Update">
+                <input class="btn btn-primary ct-btn-primary rounded-pill" type="submit" value="Update">
             </form>
 
         </div>

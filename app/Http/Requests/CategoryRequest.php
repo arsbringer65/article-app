@@ -13,7 +13,9 @@ class CategoryRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        if(auth()->user()){
+            return true;
+        }
     }
 
     /**
@@ -24,6 +26,7 @@ class CategoryRequest extends FormRequest
     public function rules()
     {
         return [
+            'name' => ['required', 'string', 'min:3'],
             //
         ];
     }
