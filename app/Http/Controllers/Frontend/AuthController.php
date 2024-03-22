@@ -7,7 +7,9 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Requests\AuthRequest;
 use App\Http\Controllers\Controller;
+use App\Mail\WelcomeEmail;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 class AuthController extends Controller
 {
@@ -47,21 +49,6 @@ class AuthController extends Controller
      */
     public function register(AuthRequest $request)
     {
-        // $validated_data = $request->validate([
-        //     'firstname' => 'required|min:3|string',
-        //     'middlename' => 'nullable|min:3|string',
-        //     'lastname' => 'required|min:3|string',
-        //     'email' => 'required|email|unique:users',
-        //     'password' => 'required|confirmed|min:8',
-        // ]);
-
-        // $user = User::create([
-        //     'firstname' => $validated_data['firstname'],
-        //     'middlename' => $validated_data['middlename'],
-        //     'lastname' => $validated_data['lastname'],
-        //     'email' => $validated_data['email'],
-        //     'password' => bcrypt($validated_data['password']),
-        // ]);
 
         $user = new  User;
         $user->fill($request->all());
@@ -70,6 +57,8 @@ class AuthController extends Controller
         $user->save();
 
         Auth::login($user);
+
+        Mail::to($user->email)->send(new WelcomeEmail($user));
 
         return redirect()->route('articles')->with('success', 'User registered successfully and logged in!');
     }

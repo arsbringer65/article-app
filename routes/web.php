@@ -1,7 +1,10 @@
 <?php
 
 use App\Models\Article;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,6 +24,14 @@ Route::get('/', function () {
     // return "Hello World";
     return redirect()->route('articles');
 });
+Route::get('/email', function () {
+    // return "Hello World";
+    return view( 'mail.welcome_mail' );
+});
+
+Auth::routes([
+    'verify' => true
+]);
 
 
 
@@ -36,6 +47,22 @@ Route::group(['namespace' => 'Frontend'], function () {
         Route::post('login', ['uses' => 'AuthController@login'])->name('auth.login');
         Route::get('signin', ['uses' => 'AuthController@signin'])->name('auth.view.login');
         Route::post('logout', ['uses' => 'AuthController@signout'])->name('auth.logout');
+
+        //Email Verification
+        Route::get('/email/verify', function () {
+            return view('auth.verify-email');
+        })->middleware(['auth'])->name('verification.notice');
+        Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
+            $request->fulfill();
+         
+            return redirect('/');
+        })->middleware(['auth', 'signed'])->name('verification.verify');
+
+        Route::post('/email/verification-notification', function (Request $request) {
+            $request->user()->sendEmailVerificationNotification();
+         
+            return back()->with('success', 'Verification link sent! Please check your mail box');
+        })->middleware(['auth', 'throttle:6,1'])->name('verification.send');
     });
 
     //Protected Routes
@@ -80,7 +107,7 @@ Route::group(['namespace' => 'Frontend'], function () {
             // Route::get('lists/category/{id}', ['uses' => 'ArticleController@show_by_category'])->name('article.category');
             Route::get('show/{id}', ['uses' => 'ArticleController@show'])->name('article.show');
             // create article
-            Route::get('create', ['uses' => 'ArticleController@create'])->name('article.create');
+            Route::get('create', ['uses' => 'ArticleController@create', 'middleware' => 'verified'])->name('article.create');
             Route::post('store', ['uses' => 'ArticleController@store'])->name('article.store');
             // update article
             Route::get('edit/{id}', ['uses' => 'ArticleController@edit'])->name('article.edit');

@@ -35,11 +35,11 @@ class ArticleSeeder extends Seeder
     }
 
     private function user_id (){
-        $user_id = [1, 2, 3, 4, 5];
+        $user_id = [1, 2, 3];
         return $user_id[rand(0, count($user_id) -1)];
     }
     private function category_id (){
-        $category_id = [3,6,7];
+        $category_id = [1,2,3];
         return $category_id[rand(0, count($category_id) -1)];
     }
     private function fakeDescription()

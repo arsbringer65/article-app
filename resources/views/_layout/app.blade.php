@@ -13,6 +13,7 @@
 
         @include('_component.navbar')
         @include( '_component.admin_message' )
+        @include(' _component.email_verify_message')
 
 
     </header>
