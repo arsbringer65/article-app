@@ -2,26 +2,29 @@
 
 namespace App\Mail;
 
-use Faker\Provider\ar_EG\Address;
+use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
-use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Contracts\Queue\ShouldQueue;
 
 class WelcomeEmail extends Mailable
 {
     use Queueable, SerializesModels;
+
+    public $user;
 
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct(User $user)
     {
-        //
+        $this->user = $user;
     }
 
     /**
@@ -33,7 +36,7 @@ class WelcomeEmail extends Mailable
     {
         return new Envelope(
             subject: 'Welcome Email',
-            from: 'no-reply@mail.com'
+            from: new Address('articleteam@demomailtrap.com', 'Article Team'),
         );
     }
 
@@ -46,6 +49,9 @@ class WelcomeEmail extends Mailable
     {
         return new Content(
             view: 'mail.welcome_mail',
+            with: [
+                'user'=> $this->user->firstname, 
+            ]
         );
     }
 

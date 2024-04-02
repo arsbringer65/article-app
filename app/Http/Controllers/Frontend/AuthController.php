@@ -39,6 +39,9 @@ class AuthController extends Controller
 
     public function signin()
     {
+        if(auth()->check()) {
+            return redirect()->route('articles');
+        }
         return view('auth.signin');
     }
 
@@ -65,11 +68,14 @@ class AuthController extends Controller
 
     public function signup()
     {
+        if(auth()->check()) {
+            return redirect()->route('articles');
+        }
         return view('auth.signup');
     }
 
     // logout
-    public function signout(Request $request)
+    public function logout(Request $request)
     {
 
         // Auth::logout();

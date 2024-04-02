@@ -46,16 +46,30 @@ Route::group(['namespace' => 'Frontend'], function () {
         Route::get('signup', ['uses' => 'AuthController@signup'])->name('auth.view.register');
         Route::post('login', ['uses' => 'AuthController@login'])->name('auth.login');
         Route::get('signin', ['uses' => 'AuthController@signin'])->name('auth.view.login');
-        Route::post('logout', ['uses' => 'AuthController@signout'])->name('auth.logout');
+        Route::post('logout', ['uses' => 'AuthController@logout'])->name('auth.logout');
+
+        // Github Authentication
+        Route::get('github/redirect', ['uses'=>'GithubController@redirect'])->name('github.login');
+        Route::get('github/callback', ['uses'=>'GithubController@callback'])->name('github.callback');
+        // Google Authentication
+        Route::get('google/redirect', ['uses'=>'GoogleController@redirect'])->name('google.login');
+        Route::get('google/callback', ['uses'=>'GoogleController@callback'])->name('google.callback');
+        // Tiktok Authentication
+        Route::get('tiktok/redirect', ['uses'=>'TiktokController@redirect'])->name('tiktok.login');
+        Route::get('tiktok/callback', ['uses'=>'TiktokController@callback'])->name('tiktok.callback');
+        // Bitbucket Authentication
+        Route::get('bitbucket/redirect', ['uses'=>'BitbucketController@redirect'])->name('bitbucket.login');
+        Route::get('bitbucket/callback', ['uses'=>'BitbucketController@callback'])->name('bitbucket.callback');
 
         //Email Verification
         Route::get('/email/verify', function () {
             return view('auth.verify-email');
         })->middleware(['auth'])->name('verification.notice');
+
         Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
             $request->fulfill();
          
-            return redirect('/');
+            return redirect('/')->with('success', 'Verification link sent! Please check your mail box');;
         })->middleware(['auth', 'signed'])->name('verification.verify');
 
         Route::post('/email/verification-notification', function (Request $request) {

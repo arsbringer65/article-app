@@ -25,7 +25,15 @@ class User extends Authenticatable implements MustVerifyEmail
         'middlename',
         'email',
         'password',
-        'email_verified_at'
+        'email_verified_at',
+        'role_id',
+        'name',
+        'auth_id',
+        'auth_token',
+        'auth_refresh_token',
+        'auth_type',
+        'nickname',
+        'avatar'
     ];
 
     public function article()

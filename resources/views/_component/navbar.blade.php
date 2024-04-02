@@ -36,7 +36,7 @@
                             <div class="modal-dialog">
                                 <div class="modal-content">
                                     <div class="modal-header">
-                                        <h1 class="modal-title fs-5" id="logout">Alert</h1>
+                                        <h1 class="modal-title fs-5" id="logout">Logout</h1>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal"
                                             aria-label="Close"></button>
                                     </div>
@@ -44,9 +44,9 @@
                                         Do you wish to Log-out? Do you?
                                     </div>
                                     <div class="modal-footer">
-                                        <button type="button" class="btn btn-secondary"
+                                        <button type="button" class="btn"
                                             data-bs-dismiss="modal">Close</button>
-                                        <button type="submit" class="btn btn-primary">Confirm</button>
+                                        <button type="submit" class="btn btn-primary ct-btn-primary">Confirm</button>
                                     </div>
                                 </div>
                             </div>

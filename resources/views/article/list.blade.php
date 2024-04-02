@@ -15,12 +15,11 @@
                 <form class="row" action="{{ route('articles') }}" method="GET">
 
                     <div class="col-auto">
-                        <select class="form-select" aria-label="category" name="category">
+                        <select id="category-input" class="form-select" aria-label="category" name="category">
                             <option disabled selected>All Articles</option>
 
                             @foreach ($categories as $category)
                                 @if ($category->id == $category_filter)
-                                    
                                     <option selected value="{{ $category->id }}">{{ $category->name }}</option>
                                 @else
                                     <option value="{{ $category->id }}">
@@ -84,6 +83,7 @@
     </div>
 
     {{-- @include('_component.messages') --}}
+    
     @include('_component.script_load_more')
     @include('_component.script_scroll_to_top')
 

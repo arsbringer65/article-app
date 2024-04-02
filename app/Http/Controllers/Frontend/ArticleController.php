@@ -42,7 +42,7 @@ class ArticleController extends Controller
 
         // Retrieve the filtered or all articles
         // $articles = $articles->with('category')->get();
-        $articles = $articles->with('category')->latest()->paginate(6);
+        $articles = $articles->with('category')->latest()->paginate(10);
 
         // Lazy load categories if required
         // $categories = $articles->pluck('category')->unique('id');
@@ -56,9 +56,28 @@ class ArticleController extends Controller
     public function load_more(Request $request)
     {
         $page = $request->get('page');
+        $articles = Article::query();
+        $search = $request->get('search');
+        $category_filter = $request->get('category');
+
+        // If there's a search query, filter articles accordingly
+        if ($search !== null) {
+            $articles->where(function ($query) use ($search) {
+                $query->where('name', 'like', '%' . $search . '%')
+                    ->orWhere('description', 'like', '%' . $search . '%')
+                    ->orWhereHas('category', function ($query) use ($search) {
+                        $query->where('name', 'like', '%' . $search . '%');
+                    });
+            });
+        }
+        if ($category_filter !== null) {
+            $articles->whereHas('category', function ($query) use ($category_filter) {
+                $query->where('id', $category_filter);
+            });
+        }
         // Fetch articles for the specified page
         // $articles = Article::paginate(6, ['*'], 'page', $page);
-        $articles = Article::paginate(6);
+        $articles = $articles->paginate(6);
         return view('article.load_more', compact('articles'))->render();
     }
 
