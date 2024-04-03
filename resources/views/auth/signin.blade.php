@@ -33,7 +33,7 @@
                 <a href="{{ route('google.login') }}">
                     <h1><i class="bi bi-google"></i></h1>
                 </a>
-                <a href="{{ route('tiktok.login') }}"><h1><i class="bi bi-tiktok"></i></h1></a>
+                {{-- <a href="{{ route('tiktok.login') }}"><h1><i class="bi bi-tiktok"></i></h1></a> --}}
 
             </div>
             <div class="d-flex mx-auto">
