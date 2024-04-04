@@ -21,7 +21,7 @@ class GoogleController extends Controller
        
 
         try {
-            @dd(Socialite::driver("google")->user());
+            // @dd(Socialite::driver("google")->user());
             $googleUser = Socialite::driver("google")->user();
             $user = User::updateOrCreate([
                 'auth_id' => $googleUser->id,

@@ -29,6 +29,7 @@ class AuthRequest extends FormRequest
             'lastname' => 'required|min:3|string',
             'email' => 'required|email|unique:users',
             'password' => 'required|confirmed|min:8',
+            'province'=> 'required|string',
         ];
     }
 }

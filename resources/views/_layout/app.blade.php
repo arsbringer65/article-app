@@ -1,7 +1,10 @@
 <!DOCTYPE html>
+
 <html>
 
 <head>
+    <!– PWA –>
+    @include('_component.pwa_config')
     @include('_component.meta')
     @include('_component.styles')
 
@@ -28,6 +31,7 @@
     <footer>
         @yield('footer')
     </footer>
+    @include('_component.script_pwa')
     @include('_component.scripts')
 </body>
 

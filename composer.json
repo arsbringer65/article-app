@@ -9,6 +9,8 @@
         "doctrine/dbal": "^3.8",
         "guzzlehttp/guzzle": "^7.2",
         "intervention/image": "^2.7",
+        "ixudra/curl": "^6.22",
+        "ladumor/laravel-pwa": "^0.0.4",
         "laravel/framework": "^9.19",
         "laravel/sanctum": "^3.0",
         "laravel/socialite": "^5.12",

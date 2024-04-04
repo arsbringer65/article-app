@@ -4,10 +4,11 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Models\Role;
 use App\Models\User;
+use App\Mail\WelcomeEmail;
 use Illuminate\Http\Request;
+use Ixudra\Curl\Facades\Curl;
 use App\Http\Requests\AuthRequest;
 use App\Http\Controllers\Controller;
-use App\Mail\WelcomeEmail;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 
@@ -42,6 +43,7 @@ class AuthController extends Controller
         if(auth()->check()) {
             return redirect()->route('articles');
         }
+
         return view('auth.signin');
     }
 
@@ -66,13 +68,26 @@ class AuthController extends Controller
         return redirect()->route('articles')->with('success', 'User registered successfully and logged in!');
     }
 
-    public function signup()
+public function signup()
     {
         if(auth()->check()) {
             return redirect()->route('articles');
         }
-        return view('auth.signup');
-    }
+        $cities = Curl::to('https://countriesnow.space/api/v0.1/countries/states')
+        ->allowRedirect()
+        // ->withHeader('Content-Type: application/x-www-form-urlencoded')
+        // ->withContentType('application/json')
+        ->withData(['country' => 'Philippines'])
+        ->asJson()
+        // ->asJsonRequest()
+        // ->post(['country'=>'Philippines']);
+        // ->get(['country'=>'Philippines']);
+        ->post();
+
+        // dd($cities);
+
+        return view('auth.signup', compact('cities'));
+    }    
 
     // logout
     public function logout(Request $request)

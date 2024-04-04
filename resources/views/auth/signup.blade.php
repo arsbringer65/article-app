@@ -25,6 +25,15 @@
                     <label for="email">Email: </label>
                     <input class="form-control" type="email" id="email" name="email">
                 </div>
+                <div class="mt-3 mb-3">
+                    <select class="form-select" aria-label="Default select example" name="province" required>
+                        <option disabled selected>Select Province</option>
+                        @foreach ($cities->data->states as $province)
+                            <option value="{{ $province->name }}">{{ $province->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                
                 <div>
                     <label for="password">Password: </label>
                     <input class="form-control" type="password" id="password" name="password">
