@@ -25,15 +25,38 @@
                     <label for="email">Email: </label>
                     <input class="form-control" type="email" id="email" name="email">
                 </div>
-                <div class="mt-3 mb-3">
+                {{-- <div class="mt-3 mb-3">
                     <select class="form-select" aria-label="Default select example" name="province" required>
                         <option disabled selected>Select Province</option>
-                        @foreach ($cities->data->states as $province)
+                        @foreach ($states->data->states as $province)
                             <option value="{{ $province->name }}">{{ $province->name }}</option>
                         @endforeach
                     </select>
                 </div>
-                
+                <div class="mt-3 mb-3">
+                    <select class="form-select" aria-label="Default select example" name="province" required>
+                        <option disabled selected>Select Province</option>
+                        @foreach ($cities->data as $city)
+                            <option value="{{ $city }}">{{ $city }}</option>
+                        @endforeach
+                    </select>
+                </div> --}}
+
+                <div class="mt-3 mb-3">
+                    <select class="form-select" aria-label="Default select example" name="province" id="province" required>
+                        <option disabled selected>Select Province</option>
+                        @foreach ($states->data->states as $province)
+                            <option value="{{ $province->name }}">{{ $province->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="mt-3 mb-3" id="cityDropdownContainer" style="display: none;">
+                    <select class="form-select" aria-label="Default select example" name="city" id="city" required>
+                        <option disabled selected>Select City</option>
+                    </select>
+                </div>
+
+
                 <div>
                     <label for="password">Password: </label>
                     <input class="form-control" type="password" id="password" name="password">
@@ -48,4 +71,6 @@
             <a href="{{ route('auth.view.login') }}">Have an account? Sign-in!</a>
         </div>
     </div>
+
+    
 @endsection

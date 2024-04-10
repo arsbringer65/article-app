@@ -70,23 +70,33 @@ class AuthController extends Controller
 
 public function signup()
     {
+
+        // $queryParams = [
+        //     'country'=> 'Philippines',
+        //     'state' => ''
+        // ]
         if(auth()->check()) {
             return redirect()->route('articles');
         }
-        $cities = Curl::to('https://countriesnow.space/api/v0.1/countries/states')
+        // dd(env('COUNTRY_API')+'/countries/states');
+        $states = Curl::to(env('COUNTRY_API').'/states')
         ->allowRedirect()
-        // ->withHeader('Content-Type: application/x-www-form-urlencoded')
-        // ->withContentType('application/json')
         ->withData(['country' => 'Philippines'])
         ->asJson()
-        // ->asJsonRequest()
-        // ->post(['country'=>'Philippines']);
-        // ->get(['country'=>'Philippines']);
         ->post();
+        // $cities = Curl::to(env('COUNTRY_API').'/state/cities')
+        // ->allowRedirect()
+        // ->withData([
+        //     'country' => 'Philippines',
+        //     'state' => 'Batanes'
+        //     ])
+        // ->asJson()
+        // ->post();
 
         // dd($cities);
+        // dd($states);
 
-        return view('auth.signup', compact('cities'));
+        return view('auth.signup', compact('states'));
     }    
 
     // logout
