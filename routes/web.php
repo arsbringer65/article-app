@@ -39,14 +39,16 @@ Route::group(['namespace' => 'Frontend'], function () {
 
     // Authentication
     Route::group(['prefix' => 'auth'], function () {
-        Route::get('/', function () {
-            return redirect()->route('auth.view.login');
+        Route::group(['middleware' => 'guest'], function(){
+            Route::get('/', function () {
+                return redirect()->route('auth.view.login');
+            });
+            Route::post('register', ['uses' => 'AuthController@register'])->name('auth.register');
+            Route::get('signup', ['uses' => 'AuthController@signup'])->name('auth.view.register');
+            Route::post('login', ['uses' => 'AuthController@login'])->name('auth.login');
+            Route::get('signin', ['uses' => 'AuthController@signin'])->name('auth.view.login');
+            Route::post('logout', ['uses' => 'AuthController@logout'])->name('auth.logout');
         });
-        Route::post('register', ['uses' => 'AuthController@register'])->name('auth.register');
-        Route::get('signup', ['uses' => 'AuthController@signup'])->name('auth.view.register');
-        Route::post('login', ['uses' => 'AuthController@login'])->name('auth.login');
-        Route::get('signin', ['uses' => 'AuthController@signin'])->name('auth.view.login');
-        Route::post('logout', ['uses' => 'AuthController@logout'])->name('auth.logout');
 
         // Github Authentication
         Route::get('github/redirect', ['uses'=>'GithubController@redirect'])->name('github.login');

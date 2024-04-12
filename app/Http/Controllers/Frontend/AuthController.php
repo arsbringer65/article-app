@@ -40,9 +40,9 @@ class AuthController extends Controller
 
     public function signin()
     {
-        if(auth()->check()) {
-            return redirect()->route('articles');
-        }
+        // if(auth()->check()) {
+        //     return redirect()->route('articles');
+        // }
 
         return view('auth.signin');
     }
@@ -70,14 +70,9 @@ class AuthController extends Controller
 
 public function signup()
     {
-
-        // $queryParams = [
-        //     'country'=> 'Philippines',
-        //     'state' => ''
-        // ]
-        if(auth()->check()) {
-            return redirect()->route('articles');
-        }
+        // if(auth()->check()) {
+        //     return redirect()->route('articles');
+        // }
         // dd(env('COUNTRY_API')+'/countries/states');
         $states = Curl::to(env('COUNTRY_API').'/states')
         ->allowRedirect()
