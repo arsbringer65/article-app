@@ -98,9 +98,9 @@ public function signup()
     public function logout(Request $request)
     {
 
-        // Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerate();
+        Auth::logout();
+        // $request->session()->invalidate();
+        // $request->session()->regenerate();
 
         return redirect()->route('auth.view.login')->with('success', 'You have successfully logged out!');
     }

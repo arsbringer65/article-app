@@ -3,7 +3,7 @@
 </script>
 
 {{-- Petching Cities --}}
-<script>
+{{-- <script>
     document.getElementById('province').addEventListener('change', function() {
         let selectedProvince = this.value;
         fetchCities(selectedProvince);
@@ -47,4 +47,4 @@
             }
         });
     }
-</script>
+</script> --}}

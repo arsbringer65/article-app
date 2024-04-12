@@ -1,10 +1,10 @@
 {
     "name": "Article App",
     "short_name": "AP",
-    "start_url": "/index.php",
+    "start_url": "/",
     "background_color": "#6777ef",
     "description": "Tutorial of Laravel Package",
-    "display": "fullscreen",
+    "display": "standalone",
     "theme_color": "#6777ef",
     "icons": [
         {
@@ -13,5 +13,9 @@
             "type": "image/png",
             "purpose": "any maskable"
         }
-    ]
+    ],
+    "scope": "/",
+    "dir": "ltr",
+    "id": "54dasd4das",
+    "orientation": "any"
 }

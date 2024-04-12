@@ -13,7 +13,12 @@ class UserRequest extends FormRequest
      */
     public function authorize()
     {
+        if(auth()->user()){
+            return true;
+        }
+
         return false;
+
     }
 
     /**
@@ -24,7 +29,11 @@ class UserRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'firstname' => 'required|min:3|string',
+            'middlename' => 'nullable|min:3|string',
+            'lastname' => 'required|min:3|string',
+            'province'=> 'required|string',
+            'city'=> 'nullable|string',
         ];
     }
 }

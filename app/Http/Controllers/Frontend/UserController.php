@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers\Frontend;
 
-use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Ixudra\Curl\Facades\Curl;
+use App\Http\Requests\AuthRequest;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\UserRequest;
 use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
@@ -13,9 +17,11 @@ class UserController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
+
     public function index()
     {
-        //
+        
     }
 
     /**
@@ -25,7 +31,7 @@ class UserController extends Controller
      */
     public function create()
     {
-        //
+        
     }
 
     /**
@@ -34,9 +40,11 @@ class UserController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
+
+
     public function store(Request $request)
     {
-        //
+        
     }
 
     /**
@@ -45,6 +53,8 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
+
+
     public function show()
     {
         $user = Auth::user();
@@ -58,9 +68,31 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
+
+
     public function edit($id)
     {
-        //
+        $user = User::findOrFail($id);
+
+        $states = Curl::to(env('COUNTRY_API').'/states')
+        ->allowRedirect()
+        ->withData(['country' => 'Philippines'])
+        ->asJson()
+        ->post();
+
+         $cities = Curl::to(env('COUNTRY_API').'/state/cities')
+        ->allowRedirect()
+        ->withData([
+            'country' => 'Philippines',
+            'state' => $user->province
+            ])
+        ->asJson()
+        ->post();
+
+        // dd($cities);
+
+        return view('profile.edit', compact('user', 'states', 'cities'));
+
     }
 
     /**
@@ -70,9 +102,36 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+
+
+    public function update(UserRequest $request, $id)
     {
-        //
+        $user = User::findOrFail($id);
+
+
+        // if ($request->hasFile('image')) {
+        //     $image = Helper::upload_image($request->file('image'), "upload/user");
+        //     $user->path = $image['path'];
+        //     $user->directory = $image['directory'];
+        //     $user->filename = $image['filename'];
+        //     $user->save();
+        // }
+
+
+
+        $user->update([
+            // 'password' => $user->password,
+            // 'email'=> $user->email,
+            'firstname' => $request->input('firstname'),
+            'middlename' => $request->input('middlename'),
+            'lastname' => $request->input('lastname'),
+            'province' => $request->input('province'),
+            'city' => $request->input('city')
+        ]);
+
+        // dd($request);
+
+        return redirect()->route('profile.edit', ['id' => $user->id])->with('success', 'Profile updated successfully');
     }
 
     /**
@@ -81,8 +140,9 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    
+     public function destroy($id)
     {
-        //
+        
     }
 }

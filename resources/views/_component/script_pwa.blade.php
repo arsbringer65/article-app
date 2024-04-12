@@ -1,4 +1,4 @@
-<script src="{{ asset('sw.js') }}">
+<script src="{{ asset('/sw.js') }}">
 
 </script>
 

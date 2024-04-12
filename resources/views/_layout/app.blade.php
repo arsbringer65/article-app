@@ -3,8 +3,8 @@
 <html>
 
 <head>
-    <!– PWA –>
-    @include('_component.pwa_config')
+    {{-- <!– PWA –> --}}
+    {{-- @include('_component.pwa_config') --}}
     @include('_component.meta')
     @include('_component.styles')
 

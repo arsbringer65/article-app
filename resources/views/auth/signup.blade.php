@@ -72,5 +72,7 @@
         </div>
     </div>
 
+    @include('_component.script_load_cities')
+
     
 @endsection

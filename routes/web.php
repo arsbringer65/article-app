@@ -47,8 +47,9 @@ Route::group(['namespace' => 'Frontend'], function () {
             Route::get('signup', ['uses' => 'AuthController@signup'])->name('auth.view.register');
             Route::post('login', ['uses' => 'AuthController@login'])->name('auth.login');
             Route::get('signin', ['uses' => 'AuthController@signin'])->name('auth.view.login');
-            Route::post('logout', ['uses' => 'AuthController@logout'])->name('auth.logout');
+            
         });
+        Route::post('logout', ['uses' => 'AuthController@logout'])->name('auth.logout');
 
         // Github Authentication
         Route::get('github/redirect', ['uses'=>'GithubController@redirect'])->name('github.login');
