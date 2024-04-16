@@ -1,6 +1,6 @@
 @extends('_layout.app')
 
-@section('title', 'Edit user:')
+@section('title', 'Edit Profile:')
 
 @section('content')
     {{-- @dd($user) --}}

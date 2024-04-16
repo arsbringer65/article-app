@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Laravel\Socialite\Facades\Socialite;
 
-class BitbucketController extends Controller
+class BitBucketController extends Controller
 {
     public function redirect(){
         return Socialite::driver("bitbucket")->redirect();
