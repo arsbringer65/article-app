@@ -61,8 +61,8 @@ Route::group(['namespace' => 'Frontend'], function () {
         Route::get('tiktok/redirect', ['uses'=>'TiktokController@redirect'])->name('tiktok.login');
         Route::get('tiktok/callback', ['uses'=>'TiktokController@callback'])->name('tiktok.callback');
         // Bitbucket Authentication
-        Route::get('bitbucket/redirect', ['uses'=>'BitbucketController@redirect'])->name('bitbucket.login');
-        Route::get('bitbucket/callback', ['uses'=>'BitbucketController@callback'])->name('bitbucket.callback');
+        Route::get('bitbucket/redirect', ['uses'=>'BitBucketController@redirect'])->name('bitbucket.login');
+        Route::get('bitbucket/callback', ['uses'=>'BitBucketController@callback'])->name('bitbucket.callback');
 
         //Email Verification
         Route::get('/email/verify', function () {
