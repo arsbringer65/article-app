@@ -29,22 +29,8 @@
                 @method('PUT')
 
                 <br>
-                {{-- <div class="mb-3">
-                    <select class="form-select" aria-label="Default select example" name="category_id">
 
-                        <option disabled>Select Category</option>
-                        @foreach ($categories as $category)
-                            @if ($user->category_id == $category->id)
-                                <option selected value="{{ $category->id }}">
-                                    {{ $category->name }}</option>
-                            @else
-                                <option value="{{ $category->id }}">{{ $category->name }}</option>
-                            @endif
-                        @endforeach
-                    </select>
-                </div> --}}
-
-                <div class="mt-3 mb-3">
+                {{-- <div class="mt-3 mb-3">
                     <select class="form-select" aria-label="Default select example" name="province" id="province">
                         <option disabled>Select Province</option>
                         @foreach ($states->data->states as $province)
@@ -55,12 +41,21 @@
                             @endif
                         @endforeach
                     </select>
+                </div> --}}
+                <div class="mt-3 mb-3">
+                    <select class="form-select" aria-label="Default select example" name="province" id="province" onchange="fetchCities(this.value)">
+
+                        @if ($user->province && $user->province != null)
+                            <option selected value="{{ $user->province }}" hidden>{{ $user->province }}</option>
+                        @else
+                            <option disabled selected>Select Province</option>
+                        @endif
+                    </select>
                 </div>
                 <div class="mt-3 mb-3" id="cityDropdownContainer" 
-                style="display: none;"
-                {{-- style={{ $user->city ? 'display: block;' : 'display: none;' }} --}}
-                >
-                    <select class="form-select" aria-label="Default select example" name="city" id="city" required>
+                {{-- style="display: none;" --}}
+                 {{-- style={{ $user->city ? 'display: block;' : 'display: none;' }} --}}>
+                    <select class="form-select" aria-label="Default select example" name="city" id="city" required >
                         {{-- <option disabled>Select City</option> --}}
                         @if ($user->city == $user->city && $user->city != null)
                             <option selected value="{{ $user->city }}">{{ $user->city }}</option>
@@ -80,8 +75,7 @@
                         value="{{ $user->middlename }}">
                 </div>
                 <div class="mb-3">
-                    <input class="form-control" type="text" name="lastname" id="lastname"
-                        value="{{ $user->lastname }}">
+                    <input class="form-control" type="text" name="lastname" id="lastname" value="{{ $user->lastname }}">
                 </div>
 
                 {{-- <input class="form-control" type="file" name="image" accept="image/*"><br> --}}
@@ -94,5 +88,9 @@
 
     </div>
 
-    @include('_component.script_load_cities')
+    @include('_component.script_load_provinces')
+    {{-- @include('_component.script_load_cities') --}}
+   @include('_component.script_edit_load _cities')
+   
+   {{-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
 @endsection

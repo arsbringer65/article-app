@@ -7,6 +7,8 @@
     {{-- @include('_component.pwa_config') --}}
     @include('_component.meta')
     @include('_component.styles')
+    @include('_component.scripts')
+
 
     <title>@yield('title')</title>
 </head>
@@ -32,7 +34,6 @@
         @yield('footer')
     </footer>
     @include('_component.script_pwa')
-    @include('_component.scripts')
 </body>
 
 </html>

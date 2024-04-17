@@ -4,6 +4,15 @@
         fetchCities(selectedProvince);
     });
 
+    // $(document).ready(function() {
+    // // Your code here
+    // // This code will execute when the DOM is fully loaded
+    // var selectedProvince = $('#province').val();
+    //     fetchCities(selectedProvince);
+    //     console.log(selectedProvince);
+    // });
+
+
     function fetchCities(selectedProvince) {
         $.ajax({
             type: 'POST',
@@ -11,6 +20,7 @@
             url: "{{ env('COUNTRY_API').'/state/cities' }}",
             data: {
                 country: 'Philippines',
+                // state: selectedProvince
                 state: selectedProvince
             },
             dataType: 'json',
@@ -25,7 +35,7 @@
 
                 }
                 const cityDropdown = document.getElementById('city');
-                cityDropdown.innerHTML = '<option disabled selected>Select City</option>';
+                // cityDropdown.innerHTML = '<option disabled selected>Select City</option>';
                 res.forEach(city => {
                     let option = document.createElement('option');
                     option.value = city;

@@ -2,11 +2,12 @@
     <div class="container-fluid">
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample11"
             aria-controls="navbarsExample11" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
+            <span class="navbar-toggler-icon ct-bg-color-light"></span>
         </button>
+        <a class="navbar-brand col-lg-3 me-0 mx-auto" href="{{ route('articles') }}">Article Management</a>
 
         <div class="collapse navbar-collapse d-lg-flex" id="navbarsExample11">
-            <a class="navbar-brand col-lg-3 me-0" href="{{ route('articles') }}">Article Management</a>
+            {{-- <a class="navbar-brand col-lg-3 me-0" href="{{ route('articles') }}">Article Management</a> --}}
             <ul class="navbar-nav col-lg-6 justify-content-lg-center">
                 @auth
                     <li class="nav-item">

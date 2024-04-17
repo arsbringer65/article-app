@@ -74,24 +74,24 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
 
-        $states = Curl::to(env('COUNTRY_API').'/states')
-        ->allowRedirect()
-        ->withData(['country' => 'Philippines'])
-        ->asJson()
-        ->post();
+        // $states = Curl::to(env('COUNTRY_API').'/states')
+        // ->allowRedirect()
+        // ->withData(['country' => 'Philippines'])
+        // ->asJson()
+        // ->post();
 
-         $cities = Curl::to(env('COUNTRY_API').'/state/cities')
-        ->allowRedirect()
-        ->withData([
-            'country' => 'Philippines',
-            'state' => $user->province
-            ])
-        ->asJson()
-        ->post();
+        //  $cities = Curl::to(env('COUNTRY_API').'/state/cities')
+        // ->allowRedirect()
+        // ->withData([
+        //     'country' => 'Philippines',
+        //     'state' => $user->province
+        //     ])
+        // ->asJson()
+        // ->post();
 
         // dd($cities);
 
-        return view('profile.edit', compact('user', 'states', 'cities'));
+        return view('profile.edit', compact('user'));
 
     }
 
