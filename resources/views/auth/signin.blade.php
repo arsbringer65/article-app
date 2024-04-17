@@ -27,16 +27,16 @@
 
             <p class="mx-auto">or</p>
             <div class="d-flex mx-auto">
-                <a href="{{ route('github.login') }}">
+                {{-- <a href="{{ route('github.login') }}">
                     <h1><i class="bi bi-github""></i></h1>
-                </a>
+                </a> --}}
                 <a href="{{ route('google.login') }}">
                     <h1><i class="bi bi-google"></i></h1>
                 </a>
                 {{-- <a href="{{ route('tiktok.login') }}"><h1><i class="bi bi-tiktok"></i></h1></a> --}}
 
             </div>
-            <div class="d-flex mx-auto">
+            {{-- <div class="d-flex mx-auto">
                 <a href="{{ route('bitbucket.login') }}">
                     <h1><i class="bi"><svg height="auto" preserveAspectRatio="xMidYMid" width="45px"
                                 xmlns="http://www.w3.org/2000/svg"
@@ -56,7 +56,7 @@
                                 </g>
                             </svg></i></h1>
                 </a>
-            </div>
+            </div> --}}
 
 
             <a href="{{ route('auth.view.register') }}">Don't have an account? Sign up!</a>
