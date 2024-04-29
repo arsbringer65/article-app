@@ -77,7 +77,7 @@ class ArticleController extends Controller
         }
         // Fetch articles for the specified page
         // $articles = Article::paginate(6, ['*'], 'page', $page);
-        $articles = $articles->paginate(6);
+        $articles = $articles->with('category')->latest()->paginate(6);
         return view('article.load_more', compact('articles'))->render();
     }
 

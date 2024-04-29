@@ -63,7 +63,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        Mail::to($user->email)->send(new WelcomeEmail($user));
+        Mail::to($user->email)->send(new WelcomeEmail($user->firstname));
 
         return redirect()->route('articles')->with('success', 'User registered successfully and logged in!');
     }

@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\Article;
+use App\Models\User;
+use Faker\Guesser\Name;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -24,10 +26,51 @@ Route::get('/', function () {
     // return "Hello World";
     return redirect()->route('articles');
 });
-Route::get('/email', function () {
-    // return "Hello World";
-    return view( 'mail.welcome_mail' );
+
+Route::group(['prefix' => 'email', 'namespace'=>'Frontend'], function () {
+    Route::get('welcome', function () {
+
+        $user = auth()->user() ?? "[Name Placeholder]";
+        // Pass the user's first name to the view
+        return view('mail.welcome_mail', ['user' => $user]);
+    });
+    Route::get('sample', function () {
+
+        // Pass the user's first name to the view
+        return view('mail.email-template');
+    });
+    Route::get('reset-password', function () {
+
+        // Pass the user's first name to the view
+        return view('mail.auth-reset-password');
+    });
+    Route::get('account-locked', function () {
+
+        // Pass the user's first name to the view
+        return view('mail.auth-account-locked');
+    });
+    // Route::get('old-reset-password', function () {
+    //     // Pass the user's first name to the view
+    //     return view('mail.reset_password');
+    // });
+    Route::get('email-otp', function () {
+
+        // Pass the user's first name to the view
+        return view('mail.auth-login-otp');
+    });
+    Route::get('user-create', function () {
+
+        // Pass the user's first name to the view
+        return view('mail.user-create-user');
+    });
+    Route::get('user-reset-password', function () {
+
+        // Pass the user's first name to the view
+        return view('mail.user-reset-password');
+    });
+    Route::get('testing', ['uses' => 'EmailController@sendEmail'])->name('send.email');
 });
+
 
 Auth::routes([
     'verify' => true
@@ -39,7 +82,7 @@ Route::group(['namespace' => 'Frontend'], function () {
 
     // Authentication
     Route::group(['prefix' => 'auth'], function () {
-        Route::group(['middleware' => 'guest'], function(){
+        Route::group(['middleware' => 'guest'], function () {
             Route::get('/', function () {
                 return redirect()->route('auth.view.login');
             });
@@ -47,22 +90,21 @@ Route::group(['namespace' => 'Frontend'], function () {
             Route::get('signup', ['uses' => 'AuthController@signup'])->name('auth.view.register');
             Route::post('login', ['uses' => 'AuthController@login'])->name('auth.login');
             Route::get('signin', ['uses' => 'AuthController@signin'])->name('auth.view.login');
-            
         });
         Route::post('logout', ['uses' => 'AuthController@logout'])->name('auth.logout');
 
         // Github Authentication
-        Route::get('github/redirect', ['uses'=>'GithubController@redirect'])->name('github.login');
-        Route::get('github/callback', ['uses'=>'GithubController@callback'])->name('github.callback');
+        Route::get('github/redirect', ['uses' => 'GithubController@redirect'])->name('github.login');
+        Route::get('github/callback', ['uses' => 'GithubController@callback'])->name('github.callback');
         // Google Authentication
-        Route::get('google/redirect', ['uses'=>'GoogleController@redirect'])->name('google.login');
-        Route::get('google/callback', ['uses'=>'GoogleController@callback'])->name('google.callback');
+        Route::get('google/redirect', ['uses' => 'GoogleController@redirect'])->name('google.login');
+        Route::get('google/callback', ['uses' => 'GoogleController@callback'])->name('google.callback');
         // Tiktok Authentication
-        Route::get('tiktok/redirect', ['uses'=>'TiktokController@redirect'])->name('tiktok.login');
-        Route::get('tiktok/callback', ['uses'=>'TiktokController@callback'])->name('tiktok.callback');
+        Route::get('tiktok/redirect', ['uses' => 'TiktokController@redirect'])->name('tiktok.login');
+        Route::get('tiktok/callback', ['uses' => 'TiktokController@callback'])->name('tiktok.callback');
         // Bitbucket Authentication
-        Route::get('bitbucket/redirect', ['uses'=>'BitBucketController@redirect'])->name('bitbucket.login');
-        Route::get('bitbucket/callback', ['uses'=>'BitBucketController@callback'])->name('bitbucket.callback');
+        Route::get('bitbucket/redirect', ['uses' => 'BitBucketController@redirect'])->name('bitbucket.login');
+        Route::get('bitbucket/callback', ['uses' => 'BitBucketController@callback'])->name('bitbucket.callback');
 
         //Email Verification
         Route::get('/email/verify', function () {
@@ -71,20 +113,20 @@ Route::group(['namespace' => 'Frontend'], function () {
 
         Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
             $request->fulfill();
-         
+
             return redirect('/')->with('success', 'Verification link sent! Please check your mail box');;
         })->middleware(['auth', 'signed'])->name('verification.verify');
 
         Route::post('/email/verification-notification', function (Request $request) {
             $request->user()->sendEmailVerificationNotification();
-         
+
             return back()->with('success', 'Verification link sent! Please check your mail box');
         })->middleware(['auth', 'throttle:6,1'])->name('verification.send');
     });
 
     //Protected Routes
     Route::group(['middleware' => ['auth']], function () {
-        
+
         // Admin
         Route::group(['prefix' => 'admin'], function () {
             Route::get('/', function () {

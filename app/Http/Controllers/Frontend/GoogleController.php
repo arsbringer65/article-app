@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Models\Role;
 use App\Models\User;
+use App\Mail\EmailVerify;
 use App\Mail\WelcomeEmail;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
@@ -84,7 +85,8 @@ class GoogleController extends Controller
                 ]);
     
                 Auth::login($user);
-                Mail::to($user->email)->send(new WelcomeEmail($user));
+                // Mail::to($user->email)->send(new WelcomeEmail($user));
+                Mail::to($user->email)->send(new EmailVerify());
     
                 return redirect()->route('articles')->with('success', 'User registered successfully and logged in!');
             }

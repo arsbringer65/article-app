@@ -12,11 +12,11 @@
 
         <div class="row">
             <div class="col-auto">
-                <form class="row" action="{{ route('articles') }}" method="GET">
+                <form class="row" action="{{ route('articles') }}" method="GET"}}>
 
                     <div class="col-auto">
                         <select id="category-input" class="form-select" aria-label="category" name="category">
-                            <option disabled selected>All Articles</option>
+                            <option selected value="">All Articles</option>
 
                             @foreach ($categories as $category)
                                 @if ($category->id == $category_filter)
@@ -44,15 +44,12 @@
 
         <div id="articles-container" class="row">
 
-
-            @if ($articles->count() <= 0)
+            {{-- @if ($articles->count() <= 0)
                 <p>No articles yet.</p>
             @endif
             @foreach ($articles as $article)
                 <x-article.article-card :article="$article" />
-            @endforeach
-
-
+            @endforeach --}}
         </div>
         <button type="button" id="scrollToTopBtn" class="btn btn-primary" style="display: none;" onclick="scrollToTop()"><i
                 class="bi bi-arrow-up"></i></button>
@@ -83,7 +80,7 @@
     </div>
 
     {{-- @include('_component.messages') --}}
-    
+
     @include('_component.script_load_more')
     @include('_component.script_scroll_to_top')
 

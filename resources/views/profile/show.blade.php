@@ -30,6 +30,8 @@
             <a href="{{ route('profile.edit', ['id' => $user]) }}"
                 class="btn btn-primary ct-btn-primary rounded-pill mt-3">Edit</a>
         </div>
+        <a href="{{ route('send.email') }}"
+            class="btn btn-primary ct-btn-primary rounded-pill mt-3">Send Email</a>
 
         
 

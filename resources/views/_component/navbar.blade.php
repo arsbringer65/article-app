@@ -2,9 +2,9 @@
     <div class="container-fluid">
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample11"
             aria-controls="navbarsExample11" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon ct-bg-color-light"></span>
+            <i class="bi bi-list text-light fs-1"></i>
         </button>
-        <a class="navbar-brand col-lg-3 me-0 mx-auto" href="{{ route('articles') }}">Article Management</a>
+        <a class="navbar-brand col-lg-3 me-0 mx-auto text-light" href="{{ route('articles') }}">Article Management</a>
 
         <div class="collapse navbar-collapse d-lg-flex" id="navbarsExample11">
             {{-- <a class="navbar-brand col-lg-3 me-0" href="{{ route('articles') }}">Article Management</a> --}}
@@ -29,8 +29,8 @@
                 <div class="d-lg-flex col-lg-3 justify-content-lg-end">
                     <form action="{{ route('auth.logout') }}" method="POST">
                         @csrf
-                        <button class="btn border border-0 ct-bg-color-dark text-white" type="button"
-                            data-bs-toggle="modal" data-bs-target="#logout">Logout</button>
+                        <button class="border-0 ct-bg-color-dark text-white" type="button" data-bs-toggle="modal"
+                            data-bs-target="#logout">Logout</button>
 
                         <!-- Modal -->
                         <div class="modal fade" id="logout" tabindex="-1" aria-labelledby="logout" aria-hidden="true">
@@ -45,8 +45,7 @@
                                         Do you wish to Log-out? Do you?
                                     </div>
                                     <div class="modal-footer">
-                                        <button type="button" class="btn"
-                                            data-bs-dismiss="modal">Close</button>
+                                        <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
                                         <button type="submit" class="btn btn-primary ct-btn-primary">Confirm</button>
                                     </div>
                                 </div>
