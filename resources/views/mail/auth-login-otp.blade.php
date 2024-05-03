@@ -39,6 +39,7 @@
             width: 50%;
             border-collapse: collapse;
             border-radius: 4px;
+            text-align: justify;
         }
 
         .button {
@@ -110,13 +111,22 @@
             object-fit: cover;
             background-image: url('https://images.pexels.com/photos/38519/macbook-laptop-ipad-apple-38519.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
             text-align: center;
+            background-size: cover;
+            background-position: center;
         }
 
         .email-cover{
+            /* height: 10rem;
+            width: 100%; */
+            padding: 0px;
+            /* background-color: #f1f1f1; */
+            text-align: center;
+        }
+
+        .email-cover img{
+            object-fit: cover;
             height: 10rem;
             width: 100%;
-            background-color: #f1f1f1;
-            text-align: center;
         }
         
         .email-img{
@@ -190,29 +200,33 @@
         </th>
     </tr>
     <tr>
-        <td colspan="2" class="email-img-cover">
+        <td colspan="2" class="email-cover">
+            <img src="https://images.pexels.com/photos/38519/macbook-laptop-ipad-apple-38519.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="">
         </td>
     </tr>
     <tr>
         <td colspan="2">
+            <p style="font-weight: normal">Hello <b>Juan Dela Cruz</b>!</p>
+            <p>Thank you for choosing us for your login needs.</p>
+            <p>To complete the login process and verify your identity, please use the following One-Time Password (OTP).</p>
             <p>Below is your one time passcode:</p>
         </td>
     </tr>
     <tr>
-        <td colspan="2" style="display: flex; justify-content: center; font-size: 50px; padding-top:25px; padding-bottom:25px;">
-            <p style="display: inline-block; padding: 10px; letter-spacing: 4px;">
-                <b
-                    style="text-decoration: underline;
-                text-decoration-skip-ink: none;">4FF56H</b>
-            </p>
-            </th>
+        <td colspan="2">
+            <h1 style="letter-spacing: 4px; text-align:center; cursor:pointer;" id="otp-password">
+                <b style="text-decoration: underline;">4FF56H</b>
+            </h1>
+        </td>
     </tr>
     <tr>
         <td colspan="2">
-            <p style="color: #cc1d0a">
-                <b>DO SHARE SHARE YOUR OTP.</b>
+            <p>
+                <b>NOTE:</b> Do not share your one-time password. 
             </p>
-            </th>
+            <p>This OTP is valid for a single use and will expire shortly, so please enter it promptly to proceed with your login.</p>
+            <p>If you did not initiate this login attempt or have any concerns regarding your account security, please contact our support team immediately at <b>eDSTCustomerSupport@gmail.com</b>. We take such matters seriously and will assist you in ensuring the security of your account. </p>
+        </td>
     </tr>
     <tr>
         <td colspan="2">
@@ -253,6 +267,39 @@
     </tr>
 
 </table>
+
+{{-- <script>
+    document.getElementById("otp-password").addEventListener("click", function() {
+        const textToCopy = this.textContent.trim();
+
+        const tempInput = document.createElement("input");
+        tempInput.setAttribute("value", textToCopy);
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+
+        alert("Text copied to clipboard: " + textToCopy);   
+    });
+</script> --}}
+<script>
+    const passwordElement = document.getElementById("otp-password");
+    
+    passwordElement.onclick = function() {
+      document.execCommand("copy");
+    }
+    
+    passwordElement.addEventListener("copy", function(event) {
+      event.preventDefault();
+      if (event.clipboardData) {
+        event.clipboardData.setData("text/plain", passwordElement.textContent.trim());
+        alert("Text copied to clipboard: " + event.clipboardData.getData("text/plain"));   
+
+      }
+    });
+
+
+    </script>
 
 </body>
 </html>

@@ -143,14 +143,25 @@ Route::group(['namespace' => 'Frontend'], function () {
             });
 
             Route::get('show', ['uses' => 'UserController@show'])->name('profile.show');
-            // create article
-            Route::get('create', ['uses' => 'UserController@create'])->name('profile.create');
-            Route::post('store', ['uses' => 'UserController@store'])->name('profile.store');
-            // update article
             Route::get('edit/{id}', ['uses' => 'UserController@edit'])->name('profile.edit');
             Route::put('updating/{id}', ['uses' => 'UserController@update'])->name('profile.update');
-            // // delete article
             Route::delete('destroy/{id}', ['uses' => 'UserController@destroy'])->name('profile.delete');
+        });
+
+        // User
+        Route::group(['prefix' => 'user'], function () {
+            Route::get('/', function () {
+                // return "Hello World";
+                return redirect()->route('users');
+            });
+
+            
+            Route::get('list', ['uses' => 'UserController@index'])->name('users');
+            Route::get('create', ['uses' => 'UserController@create'])->name('user.create');
+            Route::post('store', ['uses' => 'UserController@store'])->name('user.store');
+            Route::get('edit/{id}', ['uses' => 'UserController@edit'])->name('user.edit');
+            Route::put('updating/{id}', ['uses' => 'UserController@update'])->name('user.update');
+            Route::delete('destroy/{id}', ['uses' => 'UserController@destroy'])->name('user.delete');
         });
 
 

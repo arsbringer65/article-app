@@ -23,6 +23,9 @@
                         <li class="nav-item">
                             <a class="nav-link ct-txt-color-light" href="{{ route('categories') }}">Category</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link ct-txt-color-light" href="{{ route('users') }}">Users</a>
+                        </li>
                     @endif
 
                 </ul>

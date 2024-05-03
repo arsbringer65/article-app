@@ -107,16 +107,26 @@
         .email-img-cover{
             height: 10rem;
             width: 100%;
+            padding: 0;
             object-fit: cover;
             background-image: url('https://images.pexels.com/photos/38519/macbook-laptop-ipad-apple-38519.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
             text-align: center;
+            background-size: cover;
+            background-position: center;
         }
 
         .email-cover{
+            /* height: 10rem;
+            width: 100%; */
+            padding: 0px;
+            /* background-color: #f1f1f1; */
+            text-align: center;
+        }
+
+        .email-cover img{
+            object-fit: cover;
             height: 10rem;
             width: 100%;
-            background-color: #f1f1f1;
-            text-align: center;
         }
         
         .email-img{
@@ -196,23 +206,33 @@
     <tr>
         <td colspan="2">
             <p style="font-weight: normal">Hello <b>Juan Dela Cruz</b>!</p>
-            <p>Thank you for joining us. We're glad to have you on board. <br> Below are your email and temporary password.</p>
+            <p>Thank you for joining us. We're glad to have you on board.</p>
+            <p> Your user account has been successfully created. Below, you'll find your temporary password to access your account:</p>
         </td>
     </tr>
     <tr>
         <td colspan="2">
-                <p>
-                    Email Address: <b>juandelacruz@gmail.com</b> 
-                    <br>
-                    Password: <b>password123</b>
-                </p>
+            <table style="text-align: left;">
+                <tr>
+                    <th colspan="2">Account Details:</th>
+                </tr>
+                <tr>
+                    <td>Email Address:</td>
+                    <td>juandelacruz@gmail.com</td>
+                </tr>
+                <tr>
+                    <td>Temporary Password:</td>
+                    <td>password123</td>
+                </tr>
+            </table>
         </th>
     </tr>
     <tr>
         <td colspan="2">
                 <p>
                     <b>NOTE:</b> Please change you password upon login and  <b>DO NOT SHARE</b> your credentials.
-                    <br>
+                </p>
+                <p>
                     To access eDST platform, you may click the button below.
                 </p>
         </th>

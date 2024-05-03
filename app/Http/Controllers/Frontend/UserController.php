@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers\Frontend;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Ixudra\Curl\Facades\Curl;
 use App\Http\Requests\AuthRequest;
-use App\Http\Controllers\Controller;
 use App\Http\Requests\UserRequest;
+use App\Http\Controllers\Controller;
+use App\Mail\AccountCreatedMail;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 class UserController extends Controller
 {
@@ -21,7 +24,11 @@ class UserController extends Controller
 
     public function index()
     {
-        
+        // $users = User::all();
+        $users = User::with('role')->get();
+
+        // dd($users);
+        return view('auth.user-list', compact('users'));
     }
 
     /**
@@ -31,7 +38,7 @@ class UserController extends Controller
      */
     public function create()
     {
-        
+        return view('auth.admin-user-create');
     }
 
     /**
@@ -42,9 +49,21 @@ class UserController extends Controller
      */
 
 
-    public function store(Request $request)
+    public function store(AuthRequest $request)
     {
-        
+
+        $password = $request->input('password');
+
+        $user = new  User;
+        $user->fill($request->all());
+        $user->password = bcrypt($password);
+        $user->role_id = Role::ADMIN;
+        $user->auth_type = 'email_password';
+        $user->save();
+
+        Mail::to($user->email)->send(new AccountCreatedMail($user, $password));
+
+        return redirect()->route('users')->with('success', 'Account Successfully Created!');
     }
 
     /**
@@ -92,7 +111,6 @@ class UserController extends Controller
         // dd($cities);
 
         return view('profile.edit', compact('user'));
-
     }
 
     /**
@@ -140,9 +158,16 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    
-     public function destroy($id)
+
+    public function destroy($id)
     {
-        
+        // Delete the user and its associated tags
+        $user = user::findOrFail($id);
+        $user->delete();
+
+        // Return a success message
+        return redirect()->route('users')->with('success', 'The user has been  deleted!');
+        // return response(['message' => 'Deleted Successfully']);
+        //
     }
 }

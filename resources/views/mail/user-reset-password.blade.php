@@ -39,12 +39,13 @@
             width: 50%;
             border-collapse: collapse;
             border-radius: 4px;
+            text-align: justify;
         }
 
         .button {
             display: inline-block;
             padding: 0.5rem 2rem;
-            background-color: #c30b0b;
+            background-color: #0056b3;
             color: #ffffff!important;
             text-decoration: none;
             border: none;
@@ -53,7 +54,7 @@
         }
 
         .button:hover {
-            background-color: #de2828;
+            background-color: #003b80;
         }
 
         .email-header {
@@ -109,14 +110,22 @@
             width: 100%;
             object-fit: cover;
             background-image: url('https://images.pexels.com/photos/38519/macbook-laptop-ipad-apple-38519.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
-            text-align: center;
+            text-align: center;background-size: cover;
+            background-position: center;
         }
 
         .email-cover{
+            /* height: 10rem;
+            width: 100%; */
+            padding: 0px;
+            /* background-color: #f1f1f1; */
+            text-align: center;
+        }
+
+        .email-cover img{
+            object-fit: cover;
             height: 10rem;
             width: 100%;
-            background-color: #f1f1f1;
-            text-align: center;
         }
         
         .email-img{
@@ -190,22 +199,46 @@
         </th>
     </tr>
     <tr>
-        <td colspan="2" class="email-img-cover">
+        <td colspan="2" class="email-cover">
+            <img src="https://images.pexels.com/photos/38519/macbook-laptop-ipad-apple-38519.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="">
         </td>
     </tr>
     <tr>
         <td colspan="2">
-            <p style="font-weight: normal">Hi! <b>juandelacrus@mail.com</b></p>
+            <p style="font-weight: normal">Hi! <b>juandelacruz@mail.com</b></p>
+            <p>We're here to inform you that your password was successfully reset. Below is your newly created password to access your account</p>
         </td>
     </tr>
     <tr>
         <td colspan="2">
-            <p>Your Password has been successfully modified</p>
+            <p><b>Details of Password Change:</b></p>
+            <table style="text-align: left;">
+                <tr>
+                    <td>Date and Time of Change:</td>
+                    <td>01-01-24 10:38AM</td>
+                </tr>
+                <tr>
+                    <td>User Account Email:</td>
+                    <td>juandelacruz@gmail.com</td>
+                </tr>
+            </table>
         </td>
     </tr>
     <tr>
         <td colspan="2">
-            <p>If you did not make this request, please contact us immediately</p>
+            <p>To access eDST platform, you may click the button below.</p>
+        </td>
+    </tr>
+    <tr>
+        <tr>
+            <td colspan="2" style="display: flex; justify-content:center;">
+                <a href="#" class="button">Login</a>
+            </td>
+        </tr>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <p>If you have any concerns regarding your account security, please contact our support team immediately at <b>eDSTCustomerSupport@gmail.com</b>. We take such matters seriously and will assist you in ensuring the security of your account. </p>
         </td>
     </tr>
     <tr>

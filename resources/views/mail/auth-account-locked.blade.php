@@ -28,7 +28,7 @@
             padding: 2px 20px;
         }
 
-        p, h1, h2, h3{
+        p, h1, h2, h3, h4, h5, h6{
             margin: 0.60rem 1rem;
         }
 
@@ -39,13 +39,14 @@
             width: 50%;
             border-collapse: collapse;
             border-radius: 4px;
+            text-align: justify;
         }
 
         .button {
             display: inline-block;
             padding: 0.5rem 2rem;
-            background-color: #0056b3;
-            color: #ffffff!important;
+            background-color: #ffc300;
+            color: black!important;
             text-decoration: none;
             border: none;
             border-radius: 4px;
@@ -53,7 +54,7 @@
         }
 
         .button:hover {
-            background-color: #003b80;
+            background-color: #ffb700;
         }
 
         .email-header {
@@ -107,16 +108,26 @@
         .email-img-cover{
             height: 10rem;
             width: 100%;
-            object-fit: cover;
-            background-image: url('https://images.pexels.com/photos/38519/macbook-laptop-ipad-apple-38519.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            object-fit:cover;
+            background-image: url('https://img.freepik.com/free-photo/finance-money-transaction-technology_31965-1134.jpg?size=626&ext=jpg');
             text-align: center;
+            padding: 0px;
+            background-size: cover;
+            background-position: center;
         }
 
         .email-cover{
+            /* height: 10rem;
+            width: 100%; */
+            padding: 0px;
+            /* background-color: #f1f1f1; */
+            text-align: center;
+        }
+
+        .email-cover img{
+            object-fit: cover;
             height: 10rem;
             width: 100%;
-            background-color: #f1f1f1;
-            text-align: center;
         }
         
         .email-img{
@@ -190,28 +201,24 @@
         </th>
     </tr>
     <tr>
-        <td colspan="2" class="email-img-cover">
+        <td colspan="2" class="email-cover">
+            <img src="https://images.pexels.com/photos/38519/macbook-laptop-ipad-apple-38519.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="">
         </td>
     </tr>
     <tr>
         <td colspan="2">
             <p style="font-weight: normal">Hi! <b>juandelacruz@mail.com</b></p>
-            
+            <p>Due to multiple failed login attempts, your account has been:</p>
+            <h2 style="color: #dc3545;">LOCKED</h2>
+            <p>To unlock your account, please don't hesitate to reach out to our customer support team at  <b>eDSTCustomerSupport@gmail.com</b>. We're here to assist you every step of the way.</p>
+            <p>Thank you for your continued trust in eDST. We look forward to serving you again in the future.</p>
+            <p>To access eDST platform, you may click the button below.</p>
         </td>
     </tr>
     <tr>
-        <td colspan="2">
-                <p>
-                    Due to multiple failed login attempts, your account has been locked.
-                </p>
-        </th>
-    </tr>
-    <tr>
-        <td colspan="2">
-                <p>
-                    Please contact your administrator to unlock your account.
-                </p>
-        </th>
+        <td colspan="2" style="display: flex; justify-content:center;">
+            <a href="#" class="button">Visit eDST Website</a>
+        </td>
     </tr>
     <tr>
         <td colspan="2">
